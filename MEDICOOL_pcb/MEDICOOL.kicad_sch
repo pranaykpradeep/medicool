@@ -5973,7 +5973,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "456531c9-e41b-4ec4-8e86-01ff74a70dca")
 		(property "Reference" "#PWR08"
 			(at 156.21 17.78 0)
@@ -5987,7 +5986,7 @@
 			)
 		)
 		(property "Value" "VCC"
-			(at 156.21 26.67 0)
+			(at 156.21 26.162 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6696,7 +6695,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "675836ac-2693-4045-83d1-fc1ef5f5fb98")
 		(property "Reference" "#PWR07"
 			(at 144.78 17.78 0)
@@ -6710,7 +6708,7 @@
 			)
 		)
 		(property "Value" "VCC"
-			(at 144.78 26.67 0)
+			(at 144.78 25.654 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
