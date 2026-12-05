@@ -77,9 +77,9 @@ const float PRESET_TEMPS[] = { 4.0f,      5.0f,      6.0f,       4.0f };
 #define MIN_SETPOINT_TEMP     2.0f
 #define MAX_SETPOINT_TEMP     8.0f
 
-// DYNAMIC POWER LIMITS (Respects 90W Adapter)
-#define MAX_DUTY_NORMAL       191 // 75% max power (~40W)
-#define MAX_DUTY_CHARGING     120 // 47% power (~25W) when battery is charging actively
+// DYNAMIC POWER LIMITS (Full 100% 72W access unlocked)
+#define MAX_DUTY_NORMAL       255 // 100% full power
+#define MAX_DUTY_CHARGING     255 // 100% full power
 #define MIN_HOLDING_DUTY       50 // ~20% power (~12W) steady-state holding floor
 
 // Safety Limits
@@ -149,14 +149,25 @@ unsigned long lastBtnUpTime   = 0;
 unsigned long lastBtnDownTime = 0;
 const unsigned long DEBOUNCE_DELAY = 180;
 
+// Serial Debug & Manual Override State
+bool serialManualMode     = false;
+bool debugEnabled         = true;
+uint8_t serialPeltierDuty = 0;
+uint8_t serialHotFanDuty  = 255;
+uint8_t serialColdFanDuty = 255;
+uint32_t lastRawVin       = 0;
+uint32_t lastRawVbat      = 0;
+int detectedSensorCount   = 0;
+
 // ==============================================================================
 // 4. HARDWARE PWM FUNCTIONS
 // ==============================================================================
 void setPWM(uint8_t channel, uint8_t pin, uint8_t duty) {
+  uint32_t outVal = (duty >= 255) ? 256 : duty; // 256 = true 100% solid DC on 8-bit LEDC
 #if ESP_ARDUINO_VERSION_MAJOR >= 3
-  ledcWrite(pin, duty);
+  ledcWrite(pin, outVal);
 #else
-  ledcWrite(channel, duty);
+  ledcWrite(channel, outVal);
 #endif
 }
 
@@ -185,14 +196,20 @@ void initPWM() {
 // 5. DUAL VOLTAGE DIVIDERS & TEMPERATURE SENSING
 // ==============================================================================
 void readPowerSubsystem() {
+  uint32_t sumVin = 0, sumVbat = 0;
+  for (int i = 0; i < 16; i++) {
+    sumVin  += analogRead(PIN_VIN_SENSE);
+    sumVbat += analogRead(PIN_VBAT_SENSE);
+  }
+
   // Divider 2 (20V Line): R1 = 100k, R2 = 15k -> Factor = (100+15)/15 = 7.666
-  int rawVin = analogRead(PIN_VIN_SENSE);
-  inputVoltage = (rawVin / 4095.0f) * 3.3f * 7.666f;
+  lastRawVin = sumVin / 16;
+  inputVoltage = (lastRawVin / 4095.0f) * 3.3f * 7.666f;
   isExternalPower = (inputVoltage >= 15.0f); // True if 20V PD is connected
 
   // Divider 1 (Battery Line): R1 = 100k, R2 = 22k -> Factor = (100+22)/22 = 5.545
-  int rawVbat = analogRead(PIN_VBAT_SENSE);
-  batteryVoltage = (rawVbat / 4095.0f) * 3.3f * 5.545f;
+  lastRawVbat = sumVbat / 16;
+  batteryVoltage = (lastRawVbat / 4095.0f) * 3.3f * 5.545f;
 
   // Calculate Battery Percentage (10.0V = 0%, 12.6V = 100%)
   if (batteryVoltage <= 10.0f) {
@@ -216,6 +233,7 @@ void readPowerSubsystem() {
 }
 
 void readSensors() {
+  detectedSensorCount = sensors.getDeviceCount();
   sensors.requestTemperatures();
   
   float t0 = sensors.getTempCByIndex(0);
@@ -241,6 +259,18 @@ void readSensors() {
 // 6. TRUE DYNAMIC PELTIER GOVERNOR & CLOSED-LOOP CONTROL
 // ==============================================================================
 void updateThermalControl() {
+  // Serial Manual Override Mode (bypasses auto limits & low-battery cutoff)
+  if (serialManualMode) {
+    peltierDuty   = serialPeltierDuty;
+    hotFanDuty    = serialHotFanDuty;
+    coldFanDuty   = serialColdFanDuty;
+    peltierActive = (peltierDuty > 0);
+    setPWM(CH_PELTIER,  PIN_PELTIER_PWM,  peltierDuty);
+    setPWM(CH_HOT_FAN,  PIN_HOT_FAN_PWM,  hotFanDuty);
+    setPWM(CH_COLD_FAN, PIN_COLD_FAN_PWM, coldFanDuty);
+    return;
+  }
+
   // A. Safety Checks
   if (tempHeatsink >= HEATSINK_OVERHEAT_TEMP) {
     overheatAlarm = true;
@@ -369,7 +399,7 @@ void handleButtons() {
   } else if (currentModeBtn == HIGH && lastModeButtonState == LOW) {
     if (!modeLongPressHandled) {
       if (isLocked) {
-        currentScreen = (currentScreen + 1) % 2; // Screen switch
+        currentScreen = (currentScreen + 1) % 3; // Cycle 3 friendly screens
       } else {
         unlockTime = now;
         activePreset = (MedicinePreset)((activePreset + 1) % 4);
@@ -413,63 +443,64 @@ void handleButtons() {
 }
 
 // ==============================================================================
-// 8. OLED DISPLAY UI DASHBOARD (COMPLETE DETAILS)
+// 8. OLED DISPLAY UI DASHBOARD (FRIENDLY 3-SCREEN LAYOUT)
 // ==============================================================================
 void drawUI() {
   display.clearDisplay();
   display.setTextColor(SSD1306_WHITE);
 
   // -------------------------------------------------------------
-  // TOP STATUS BAR (Present on both screens)
+  // TOP STATUS BAR (Present on all 3 screens)
   // -------------------------------------------------------------
   display.setTextSize(1);
   display.setCursor(0, 0);
-  display.print("MediCool");
+  display.print(serialManualMode ? "MAN" : "MCool");
 
-  // Power Icon: [CHG 100%] or [BAT 75%]
-  display.setCursor(54, 0);
+  // Power & Charging Badge: [CHG 82%] / [FULL100%] / [BAT 82%]
+  display.setCursor(36, 0);
   if (isExternalPower) {
     if (isBatteryFull) {
-      display.print("CHG:FULL");
+      display.print("FULL 100%");
     } else {
-      display.printf("CHG:%d%%", batteryPercent);
+      display.printf("CHG+ %3d%%", batteryPercent);
     }
   } else {
-    display.printf("BAT:%d%%", batteryPercent);
+    display.printf("BAT  %3d%%", batteryPercent);
   }
 
-  // Lock Icon: [L] or [U]
-  display.setCursor(110, 0);
-  display.print(isLocked ? "[LCK]" : "[UNL]");
+  // Lock Icon: [L] or [U] (fits cleanly within 128px width)
+  display.setCursor(108, 0);
+  display.print(isLocked ? "[L]" : "[U]");
   display.drawLine(0, 9, 127, 9, SSD1306_WHITE);
 
   // -------------------------------------------------------------
-  // SCREEN 0: Primary Medical Dashboard
+  // SCREEN 0: Friendly Home Dashboard (Temps, Mode, Fans, Charge)
   // -------------------------------------------------------------
   if (currentScreen == 0) {
-    // Current Chamber Average Temperature (Large Font)
+    // Inside Temperature (Large Font)
     display.setTextSize(2);
-    display.setCursor(2, 13);
-    display.printf("%.1f C", tempChamber);
+    display.setCursor(0, 12);
+    display.printf("%.1fC", tempChamber);
 
-    // Active Medicine Preset Name
+    // Right Column: Mode, Setpoint & Outside (Heatsink) Temp
     display.setTextSize(1);
-    display.setCursor(76, 13);
-    display.print("MODE:");
-    display.setCursor(76, 23);
+    display.setCursor(70, 11);
     display.printf("%s", PRESET_NAMES[activePreset]);
-
-    // Target Setpoint Temperature
-    display.setCursor(76, 33);
+    display.setCursor(70, 20);
     display.printf("Set:%.1fC", setpointTemp);
+    display.setCursor(70, 29);
+    display.printf("Out:%.1fC", tempHeatsink);
 
-    // Chamber Gradient: Top & Bottom Probes
-    display.setCursor(2, 36);
-    display.printf("T:%.1fC B:%.1fC", tempTop, tempBottom);
+    // Middle Row: Fan Running Status & Peltier Power %
+    display.setCursor(0, 38);
+    display.printf("Fan:%s/%s TEC:%d%%",
+                   (hotFanDuty > 0) ? "ON" : "OF",
+                   (coldFanDuty > 0) ? "ON" : "OF",
+                   (peltierDuty * 100) / 255);
 
-    // Bottom Action / Status Bar
-    display.drawLine(0, 47, 127, 47, SSD1306_WHITE);
-    display.setCursor(2, 52);
+    // Bottom Status / Charging / Alarm Bar
+    display.drawLine(0, 49, 127, 49, SSD1306_WHITE);
+    display.setCursor(0, 53);
 
     if (overheatAlarm) {
       display.print("!HOT HEATSINK ERR!");
@@ -480,67 +511,169 @@ void drawUI() {
     } else if (sensorError) {
       display.print("!SENSOR WIRE ERR!");
     } else if (!isLocked && activePreset == PRESET_CUSTOM) {
-      display.print("ADJUST: Use UP/DOWN");
+      display.print("UP/DN: Adjust Temp");
     } else if (!isLocked) {
-      display.print("MODE: Change Preset");
+      display.print("MODE: Next Preset");
+    } else if (isExternalPower) {
+      if (isBatteryFull) {
+        display.printf("Chg:DONE %.2fV", batteryVoltage);
+      } else {
+        display.printf("Chg:~2.5A %.2fV", batteryVoltage);
+      }
     } else {
-      // Normal operating readout: TEC% and Governor State
-      display.printf("TEC:%d%% %s", 
-                     (peltierDuty * 100) / 255, 
-                     peltierDuty > MAX_DUTY_CHARGING ? "BOOST" : (peltierDuty > 0 ? "HOLD" : "IDLE"));
+      display.printf("On Batt %.2fV", batteryVoltage);
     }
   }
   // -------------------------------------------------------------
-  // SCREEN 1: Detailed Engineering Diagnostics
+  // SCREEN 1: Power, Charging & Fan Speeds
   // -------------------------------------------------------------
   else if (currentScreen == 1) {
     display.setTextSize(1);
-    
-    // Line 1: Heatsink Temp & Delta T
-    display.setCursor(0, 13);
-    display.printf("HSink: %.1fC  dT:%.1fC", tempHeatsink, abs(tempTop - tempBottom));
 
-    // Line 2: Fan Speeds
-    display.setCursor(0, 24);
-    display.printf("HotFan:%d%% ColdFan:%d%%", 
-                   (hotFanDuty * 100) / 255, 
-                   (coldFanDuty * 100) / 255);
-
-    // Line 3: Exact Voltages
-    display.setCursor(0, 35);
-    display.printf("Vin:%.1fV  Vbat:%.2fV", inputVoltage, batteryVoltage);
-
-    // Line 4: Power Budget Status
-    display.setCursor(0, 46);
+    display.setCursor(0, 12);
     if (isExternalPower) {
-      display.printf("Pwr: 20V Ext (%s)", isBatteryFull ? "FULL PWR" : "45% CAP");
+      display.printf("Chg: %s (%.1fV)", isBatteryFull ? "FULL" : "ON ~2.5A", inputVoltage);
     } else {
-      display.printf("Pwr: 11.1V Batt (%d%%)", batteryPercent);
+      display.print("Chg: OFF (Battery)");
     }
 
-    // Line 5: Navigation hint
-    display.setCursor(0, 56);
-    display.print("MODE: Next (Hold Lock)");
+    display.setCursor(0, 22);
+    display.printf("Bat: %d%%  (%.2fV)", batteryPercent, batteryVoltage);
+
+    display.setCursor(0, 33);
+    display.printf("HotFan : %s %3d%%", (hotFanDuty > 0) ? "RUN " : "STOP", (hotFanDuty * 100) / 255);
+
+    display.setCursor(0, 43);
+    display.printf("ColdFan: %s %3d%%", (coldFanDuty > 0) ? "RUN " : "STOP", (coldFanDuty * 100) / 255);
+
+    display.setCursor(0, 54);
+    display.printf("Peltier: %s %3d%%", (peltierDuty > 0) ? "RUN " : "IDLE", (peltierDuty * 100) / 255);
+  }
+  // -------------------------------------------------------------
+  // SCREEN 2: Temperatures & Physical Switches Debug
+  // -------------------------------------------------------------
+  else if (currentScreen == 2) {
+    display.setTextSize(1);
+
+    display.setCursor(0, 12);
+    display.printf("In:%.1fC  Set:%.1fC", tempChamber, setpointTemp);
+
+    display.setCursor(0, 22);
+    display.printf("Top:%.1fC Bot:%.1fC", tempTop, tempBottom);
+
+    display.setCursor(0, 32);
+    display.printf("Out/HS:%.1fC (N:%d)", tempHeatsink, detectedSensorCount);
+
+    display.setCursor(0, 43);
+    display.printf("Sw UP:%d DN:%d MD:%d",
+                   (digitalRead(PIN_BTN_UP) == LOW) ? 1 : 0,
+                   (digitalRead(PIN_BTN_DOWN) == LOW) ? 1 : 0,
+                   (digitalRead(PIN_BTN_MODE) == LOW) ? 1 : 0);
+
+    display.setCursor(0, 54);
+    display.print("MODE: Next (Hold Lck)");
   }
 
   display.display();
 }
 
 // ==============================================================================
-// 9. SERIAL TELEMETRY & LOGGING
+// 9. SERIAL DEBUGGER, TELEMETRY & MANUAL COMMANDS
 // ==============================================================================
 void logTelemetry() {
-  Serial.printf("[TELEMETRY] Chamber: %.2f C | Set: %.1f C | Vbat: %.2fV (%d%%) | Vin: %.1fV | Mode: %s | TEC: %d%% (%dW est) | HotFan: %d%% | ColdFan: %d%% | %s | %s\n",
-                tempChamber, setpointTemp,
-                batteryVoltage, batteryPercent,
-                inputVoltage,
-                PRESET_NAMES[activePreset],
-                (peltierDuty * 100) / 255,
-                (int)((peltierDuty / 255.0f) * 55.0f),
-                (hotFanDuty * 100) / 255,
-                (coldFanDuty * 100) / 255,
-                isExternalPower ? (isBatteryFull ? "20V PD (FULL)" : "20V PD (CHARGING)") : "BATTERY (11.1V)",
-                isLocked ? "LOCKED" : "UNLOCKED");
+  if (!debugEnabled) return;
+
+  const char* chgState = isExternalPower ? (isBatteryFull ? "CHG_FULL" : "CHARGING") : "BATTERY";
+  int swUp   = (digitalRead(PIN_BTN_UP) == LOW) ? 1 : 0;
+  int swDown = (digitalRead(PIN_BTN_DOWN) == LOW) ? 1 : 0;
+  int swMode = (digitalRead(PIN_BTN_MODE) == LOW) ? 1 : 0;
+
+  Serial.printf(
+    "[DBG] %s(%s) | %s Vin:%lu(%.2fV) | Bat:%d%% Vbat:%lu(%.2fV) | Temp(%d)[In:%.1f Top:%.1f Bot:%.1f Out/HS:%.1f Set:%.1f] | TEC:%u(%d%%) | HotFan:%u(%d%%) | ColdFan:%u(%d%%) | SW[UP:%d DN:%d MD:%d] | %s\n",
+    serialManualMode ? "MANUAL" : "AUTO",
+    PRESET_NAMES[activePreset],
+    chgState, (unsigned long)lastRawVin, inputVoltage,
+    batteryPercent, (unsigned long)lastRawVbat, batteryVoltage,
+    detectedSensorCount, tempChamber, tempTop, tempBottom, tempHeatsink, setpointTemp,
+    peltierDuty, (peltierDuty * 100) / 255,
+    hotFanDuty, (hotFanDuty * 100) / 255,
+    coldFanDuty, (coldFanDuty * 100) / 255,
+    swUp, swDown, swMode,
+    isLocked ? "LOCKED" : "UNLOCKED"
+  );
+}
+
+static uint8_t parseDutyArg(String arg) {
+  arg.trim();
+  if (arg.endsWith("%")) {
+    arg.remove(arg.length() - 1);
+    int pct = constrain(arg.toInt(), 0, 100);
+    return (uint8_t)map(pct, 0, 100, 0, 255);
+  }
+  return (uint8_t)constrain(arg.toInt(), 0, 255);
+}
+
+static void enterSerialManualPreservingState() {
+  if (!serialManualMode) {
+    serialPeltierDuty = peltierDuty;
+    serialHotFanDuty  = hotFanDuty;
+    serialColdFanDuty = coldFanDuty;
+    serialManualMode  = true;
+  }
+}
+
+void handleSerialCommands() {
+  if (!Serial.available()) return;
+  String cmd = Serial.readStringUntil('\n');
+  cmd.trim();
+  cmd.toLowerCase();
+  if (cmd.length() == 0) return;
+
+  if (cmd == "help" || cmd == "?") {
+    Serial.println(F("\n--- MediCool Serial Debug & Manual Control ---"));
+    Serial.println(F("  d 1 / d 0 / debug : Turn live 2s debug output ON / OFF"));
+    Serial.println(F("  m 1 / manual      : Manual Override (preserves current speeds)"));
+    Serial.println(F("  m 0 / auto        : Restore Automatic Thermal Governor"));
+    Serial.println(F("  p <0-255|%>       : Set Peltier power (e.g. 'p255' or 'p 80%')"));
+    Serial.println(F("  f <0-255|%>       : Set Hot Fan speed (alias 'h')"));
+    Serial.println(F("  g <0-255|%>       : Set Cold Fan speed (alias 'c')"));
+    Serial.println(F("----------------------------------------------\n"));
+    return;
+  }
+
+  if (cmd == "d1" || cmd == "d 1" || cmd == "debug") {
+    debugEnabled = !debugEnabled;
+    if (cmd == "d1" || cmd == "d 1") debugEnabled = true;
+    Serial.printf("[SER] Debug Output -> %s\n", debugEnabled ? "ON" : "OFF");
+  } else if (cmd == "d0" || cmd == "d 0") {
+    debugEnabled = false;
+    Serial.println(F("[SER] Debug Output -> OFF"));
+  } else if (cmd == "manual" || cmd == "m1" || cmd == "m 1") {
+    enterSerialManualPreservingState();
+    Serial.println(F("[SER] Manual Mode ENABLED."));
+    updateThermalControl();
+  } else if (cmd == "auto" || cmd == "m0" || cmd == "m 0") {
+    serialManualMode = false;
+    Serial.println(F("[SER] Automatic Mode RESTORED."));
+    updateThermalControl();
+  } else if (cmd.startsWith("p")) {
+    enterSerialManualPreservingState();
+    serialPeltierDuty = parseDutyArg(cmd.substring(1));
+    Serial.printf("[SER] Peltier -> %u / 255 (%u%%)\n", serialPeltierDuty, (serialPeltierDuty * 100) / 255);
+    updateThermalControl();
+  } else if (cmd.startsWith("f") || cmd.startsWith("h")) {
+    enterSerialManualPreservingState();
+    serialHotFanDuty = parseDutyArg(cmd.substring(1));
+    Serial.printf("[SER] Hot Fan -> %u / 255 (%u%%)\n", serialHotFanDuty, (serialHotFanDuty * 100) / 255);
+    updateThermalControl();
+  } else if (cmd.startsWith("g") || cmd.startsWith("c")) {
+    enterSerialManualPreservingState();
+    serialColdFanDuty = parseDutyArg(cmd.substring(1));
+    Serial.printf("[SER] Cold Fan -> %u / 255 (%u%%)\n", serialColdFanDuty, (serialColdFanDuty * 100) / 255);
+    updateThermalControl();
+  } else {
+    Serial.println(F("[SER] Unknown command. Type 'help'."));
+  }
 }
 
 // ==============================================================================
@@ -589,6 +722,7 @@ void setup() {
 void loop() {
   unsigned long currentMillis = millis();
 
+  handleSerialCommands();
   handleButtons();
 
   if (currentMillis - lastTempReadTime >= TEMP_READ_INTERVAL) {

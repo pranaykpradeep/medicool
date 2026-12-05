@@ -67,13 +67,13 @@
 #define CH_HOT_FAN             1
 #define CH_COLD_FAN            2
 
-// Universal ESP32 Core 2.x & Core 3.x PWM Compatibility
+// Universal ESP32 Core 2.x & Core 3.x PWM Compatibility (255 -> 256 for true 100% solid DC)
 #if defined(ESP_ARDUINO_VERSION_MAJOR) && (ESP_ARDUINO_VERSION_MAJOR >= 3)
   #define PWM_SETUP(pin, freq, res, ch) ledcAttach(pin, freq, res)
-  #define PWM_WRITE(pin, ch, val)        ledcWrite(pin, val)
+  #define PWM_WRITE(pin, ch, val)        ledcWrite(pin, ((val) >= 255) ? 256 : (val))
 #else
   #define PWM_SETUP(pin, freq, res, ch) do { ledcSetup(ch, freq, res); ledcAttachPin(pin, ch); } while(0)
-  #define PWM_WRITE(pin, ch, val)        ledcWrite(ch, val)
+  #define PWM_WRITE(pin, ch, val)        ledcWrite(ch, ((val) >= 255) ? 256 : (val))
 #endif
 
 // OLED Configuration
@@ -92,8 +92,8 @@ const float HEATSINK_OVERHEAT_LIMIT = 65.0f; // Max safe heatsink temperature (�
 const float CHAMBER_ANTIFREEZE_LIMIT = 2.0f; // Hard anti-freeze floor (°C)
 const float DESTRAT_DIFF_TRIGGER    = 0.8f;  // Trigger cold fan if Top - Bottom >= 0.8°C
 const float DESTRAT_DIFF_CLEAR      = 0.3f;  // Turn off cold fan if Top - Bottom <= 0.3°C
-const uint8_t MAX_DUTY_NORMAL       = 204;   // 80% duty cycle on 12V battery (~42W)
-const uint8_t MAX_DUTY_CHARGING     = 166;   // 65% duty cycle on 20V PD charger (~50W)
+const uint8_t MAX_DUTY_NORMAL       = 255;   // Full 100% duty cycle allowed (no limit)
+const uint8_t MAX_DUTY_CHARGING     = 255;   // Full 100% duty cycle allowed (no limit)
 const uint8_t MIN_HOLDING_DUTY      = 38;    // ~15% duty cycle holding floor
 
 // Medicine Presets
@@ -164,6 +164,16 @@ unsigned long lastBleNotifyTime   = 0;
 unsigned long lastDisplayTime     = 0;
 unsigned long uptimeSeconds       = 0;
 
+// Serial Bench Calibration & Debug Mode
+bool serialManualMode     = false;
+bool serialDebugPrint     = true;
+uint8_t serialPeltierDuty = 0;
+uint8_t serialHotFanDuty  = 255;
+uint8_t serialColdFanDuty = 255;
+uint32_t lastRawVin       = 0;
+uint32_t lastRawVbat      = 0;
+int detectedSensorCount   = 0;
+
 // Forward Declarations
 void updateThermalGovernor();
 void sendBleTelemetry();
@@ -171,6 +181,8 @@ void updateOLED();
 void handlePhysicalButtons();
 void readPowerSensors();
 void readTemperatures();
+void handleSerialCommands();
+void printSerialDebug();
 
 // ==============================================================================
 // 3. BLE SERVER CALLBACKS & CONTROL RECEIVER
@@ -342,6 +354,9 @@ void loop() {
     oldDeviceConnected = deviceConnected;
   }
 
+  // 0. Handle Serial Bench Calibration Commands
+  handleSerialCommands();
+
   // 1. Read Sensors every 1000ms
   if (now - lastSensorReadTime >= 1000) {
     lastSensorReadTime = now;
@@ -349,6 +364,9 @@ void loop() {
     readPowerSensors();
     readTemperatures();
     updateThermalGovernor();
+    if (serialDebugPrint && (uptimeSeconds % 2 == 0)) {
+      printSerialDebug();
+    }
   }
 
   // 2. Transmit BLE Telemetry every 1000ms
@@ -371,11 +389,18 @@ void loop() {
 // 6. SENSORS & POWER ACQUISITION
 // ==============================================================================
 void readPowerSensors() {
-  uint32_t rawVin = analogRead(PIN_VIN_SENSE);
+  uint32_t sumVin = 0, sumVbat = 0;
+  for (int i = 0; i < 16; i++) {
+    sumVin  += analogRead(PIN_VIN_SENSE);
+    sumVbat += analogRead(PIN_VBAT_SENSE);
+  }
+  uint32_t rawVin = sumVin / 16;
+  lastRawVin = rawVin;
   vinPdVoltage = (rawVin / 4095.0f) * 3.3f * ((100.0f + 15.0f) / 15.0f);
   isChargingActive = (vinPdVoltage >= 18.0f);
 
-  uint32_t rawVbat = analogRead(PIN_VBAT_SENSE);
+  uint32_t rawVbat = sumVbat / 16;
+  lastRawVbat = rawVbat;
   vbatVoltage = (rawVbat / 4095.0f) * 3.3f * ((100.0f + 22.0f) / 22.0f);
 
   if (vbatVoltage >= 12.6f) batteryPercent = 100;
@@ -390,6 +415,7 @@ void readPowerSensors() {
 }
 
 void readTemperatures() {
+  detectedSensorCount = sensors.getDeviceCount();
   sensors.requestTemperatures();
   float t0 = sensors.getTempCByIndex(0);
   float t1 = sensors.getTempCByIndex(1);
@@ -409,6 +435,17 @@ void readTemperatures() {
 // 7. DYNAMIC THERMAL GOVERNOR (PELTIER & FANS)
 // ==============================================================================
 void updateThermalGovernor() {
+  // Serial Bench Calibration Manual Override
+  if (serialManualMode) {
+    peltierDuty = serialPeltierDuty;
+    hotFanDuty  = serialHotFanDuty;
+    coldFanDuty = serialColdFanDuty;
+    PWM_WRITE(PIN_PELTIER_PWM,  CH_PELTIER,  peltierDuty);
+    PWM_WRITE(PIN_HOT_FAN_PWM,  CH_HOT_FAN,  hotFanDuty);
+    PWM_WRITE(PIN_COLD_FAN_PWM, CH_COLD_FAN, coldFanDuty);
+    return;
+  }
+
   // Safety Cutoffs
   if (heatsinkOverheat || antiFreezeTriggered || lowBatteryShutdown) {
     peltierDuty = 0;
@@ -450,28 +487,21 @@ void updateThermalGovernor() {
   }
   PWM_WRITE(PIN_PELTIER_PWM, CH_PELTIER, peltierDuty);
 
-  // Hot Exhaust Fan
+  // Hot Exhaust Fan (Full speed all the time for bench testing)
   if (manualHotFan) {
     hotFanDuty = manualHotFanDuty;
   } else {
-    if (tempHeatsink < 32.0f) hotFanDuty = 75;
-    else if (tempHeatsink > 55.0f) hotFanDuty = 255;
-    else hotFanDuty = map((long)(tempHeatsink * 10), 320, 550, 75, 255);
+    hotFanDuty = 255;
   }
   PWM_WRITE(PIN_HOT_FAN_PWM, CH_HOT_FAN, hotFanDuty);
 
-  // Cold Destratification Fan
-  if (coldFanMode == 1) {
-    coldFanActive = true;
-    coldFanDuty = 200;
-  } else if (coldFanMode == 2) {
+  // Cold Destratification Fan (Full speed all the time for bench testing)
+  if (coldFanMode == 2) {
     coldFanActive = false;
     coldFanDuty = 0;
   } else {
-    float gradient = abs(tempTop - tempBottom);
-    if (gradient >= DESTRAT_DIFF_TRIGGER) coldFanActive = true;
-    else if (gradient <= DESTRAT_DIFF_CLEAR) coldFanActive = false;
-    coldFanDuty = coldFanActive ? 180 : 0;
+    coldFanActive = true;
+    coldFanDuty = 255;
   }
   PWM_WRITE(PIN_COLD_FAN_PWM, CH_COLD_FAN, coldFanDuty);
 }
@@ -617,3 +647,96 @@ void updateOLED() {
   display.display();
 }
 
+
+
+// ==============================================================================
+// 11. SERIAL BENCH CALIBRATION & LIVE DEBUGGER
+// ==============================================================================
+static uint8_t parseDutyArg(String arg) {
+  arg.trim();
+  if (arg.endsWith("%")) {
+    arg.remove(arg.length() - 1);
+    int pct = constrain(arg.toInt(), 0, 100);
+    return (uint8_t)map(pct, 0, 100, 0, 255);
+  }
+  return (uint8_t)constrain(arg.toInt(), 0, 255);
+}
+
+void printSerialDebug() {
+  Serial.printf(
+    "[DBG] %s | Vin:%lu (%.2fV) | Vbat:%lu (%.2fV %u%%) | DS18B20(%d): Top=%.1f Bot=%.1f Hot=%.1f | PWM[P:%u H:%u C:%u] | Flags:%s%s%s\n",
+    serialManualMode ? "MANUAL" : "AUTO",
+    (unsigned long)lastRawVin, vinPdVoltage,
+    (unsigned long)lastRawVbat, vbatVoltage, batteryPercent,
+    detectedSensorCount, tempTop, tempBottom, tempHeatsink,
+    peltierDuty, hotFanDuty, coldFanDuty,
+    lowBatteryShutdown ? " LOW_BAT" : "",
+    heatsinkOverheat ? " OVERHEAT" : "",
+    antiFreezeTriggered ? " ANTIFREEZE" : ""
+  );
+  if (serialManualMode && tempHeatsink >= 65.0f) {
+    Serial.println(F("[WARN] Heatsink >= 65C in MANUAL mode! Increase Hot Fan or lower Peltier!"));
+  }
+}
+
+static void enterSerialManualPreservingState() {
+  if (!serialManualMode) {
+    serialPeltierDuty = peltierDuty;
+    serialHotFanDuty  = hotFanDuty;
+    serialColdFanDuty = coldFanDuty;
+    serialManualMode  = true;
+  }
+}
+
+void handleSerialCommands() {
+  if (!Serial.available()) return;
+  String cmd = Serial.readStringUntil('\n');
+  cmd.trim();
+  cmd.toLowerCase();
+  if (cmd.length() == 0) return;
+
+  if (cmd == "help" || cmd == "?") {
+    Serial.println(F("\n--- MediCool Serial Bench Calibration Commands ---"));
+    Serial.println(F("  m 1  / manual  : Enable Manual Override (keeps current speeds)"));
+    Serial.println(F("  m 0  / auto    : Return to Automatic Thermal Governor"));
+    Serial.println(F("  p <0-255|%>    : Set Peltier PWM (e.g. 'p 255' or 'p 100%')"));
+    Serial.println(F("  f <0-255|%>    : Set Hot Fan PWM (alias 'h', e.g. 'f 255')"));
+    Serial.println(F("  g <0-255|%>    : Set Cold Fan PWM (alias 'c', e.g. 'g 255')"));
+    Serial.println(F("  d 1  / d 0     : Turn live 2s debug print ON / OFF"));
+    Serial.println(F("--------------------------------------------------\n"));
+    return;
+  }
+
+  if (cmd == "manual" || cmd == "m1" || cmd == "m 1") {
+    enterSerialManualPreservingState();
+    Serial.println(F("[SER] Manual Bench Mode ENABLED (preserving current PWM)."));
+    updateThermalGovernor();
+  } else if (cmd == "auto" || cmd == "m0" || cmd == "m 0") {
+    serialManualMode = false;
+    Serial.println(F("[SER] Automatic Thermal Governor RESTORED."));
+    updateThermalGovernor();
+  } else if (cmd == "d1" || cmd == "d 1" || cmd == "debug") {
+    serialDebugPrint = true;
+    Serial.println(F("[SER] Live Serial Debug ON."));
+  } else if (cmd == "d0" || cmd == "d 0") {
+    serialDebugPrint = false;
+    Serial.println(F("[SER] Live Serial Debug OFF."));
+  } else if (cmd.startsWith("p")) {
+    enterSerialManualPreservingState();
+    serialPeltierDuty = parseDutyArg(cmd.substring(1));
+    Serial.printf("[SER] MANUAL Peltier PWM -> %u / 255 (%u%%)\n", serialPeltierDuty, (serialPeltierDuty * 100) / 255);
+    updateThermalGovernor();
+  } else if (cmd.startsWith("f") || cmd.startsWith("h")) {
+    enterSerialManualPreservingState();
+    serialHotFanDuty = parseDutyArg(cmd.substring(1));
+    Serial.printf("[SER] MANUAL Hot Fan PWM -> %u / 255 (%u%%)\n", serialHotFanDuty, (serialHotFanDuty * 100) / 255);
+    updateThermalGovernor();
+  } else if (cmd.startsWith("g") || cmd.startsWith("c")) {
+    enterSerialManualPreservingState();
+    serialColdFanDuty = parseDutyArg(cmd.substring(1));
+    Serial.printf("[SER] MANUAL Cold Fan PWM -> %u / 255 (%u%%)\n", serialColdFanDuty, (serialColdFanDuty * 100) / 255);
+    updateThermalGovernor();
+  } else {
+    Serial.println(F("[SER] Unknown command. Type 'help' for list."));
+  }
+}
