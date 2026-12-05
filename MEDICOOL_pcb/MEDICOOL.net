@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "D:\\workspace\\kicad\\MEDICOOL\\MEDICOOL.kicad_sch")
-		(date "2026-10-15T17:32:19")
+		(source "D:\\workspace\\medicool\\MEDICOOL_pcb\\MEDICOOL.kicad_sch")
+		(date "2026-12-03T14:00:58")
 		(tool "Eeschema 10.0.1")
 		(sheet
 			(number "1")
@@ -56,12 +56,12 @@
 	(components
 		(comp
 			(ref "C1")
-			(value "C")
-			(footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+			(value "2200uF")
+			(footprint "Capacitor_THT:CP_Radial_D13.0mm_P2.50mm")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+					(name "Footprint") "Capacitor_THT:CP_Radial_D13.0mm_P2.50mm")
 				(field
 					(name "Datasheet")
 				)
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6afdd7c0-fc28-4166-b6a2-bbd7103ba20d")
+			(tstamps "6713321d-8bfd-4685-99be-9fa95e222e60")
 			(units
 				(unit
 					(name "A")
@@ -110,12 +110,12 @@
 		)
 		(comp
 			(ref "C2")
-			(value "C")
-			(footprint "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+			(value "470 uF")
+			(footprint "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm")
 			(description "Unpolarized capacitor")
 			(fields
 				(field
-					(name "Footprint") "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm")
+					(name "Footprint") "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm")
 				(field
 					(name "Datasheet")
 				)
@@ -147,7 +147,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1e328f23-305e-4456-b5f1-22ff92f18786")
+			(tstamps "79e93958-92e5-4b39-82af-332acd88c7b3")
 			(units
 				(unit
 					(name "A")
@@ -164,22 +164,22 @@
 		)
 		(comp
 			(ref "D1")
-			(value "1N47xxA")
-			(footprint "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
-			(datasheet "https://www.vishay.com/docs/85816/1n4728a.pdf")
-			(description "1300mW Silicon planar power Zener diodes, DO-41")
+			(value "D_Dual_CommonCathode_AAK_Parallel")
+			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(description "Dual diode, common cathode on pin 1")
 			(fields
 				(field
-					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
 				(field
-					(name "Datasheet") "https://www.vishay.com/docs/85816/1n4728a.pdf")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "1300mW Silicon planar power Zener diodes, DO-41")
+					(name "Description") "Dual diode, common cathode on pin 1")
 			)
 			(libsource
-				(lib "Diode")
-				(part "1N47xxA")
-				(description "1300mW Silicon planar power Zener diodes, DO-41")
+				(lib "Device")
+				(part "D_Dual_CommonCathode_AAK_Parallel")
+				(description "Dual diode, common cathode on pin 1")
 			)
 			(property
 				(name "Sheetname")
@@ -191,17 +191,13 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "zener diode")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "D*DO?41*")
+				(value "diode")
 			)
 			(sheetpath
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "aeac49a6-0a92-4260-bd8d-eb3a01ecdb54")
+			(tstamps "f4da6b3b-6bc5-4935-9776-cbe23da5d16c")
 			(units
 				(unit
 					(name "A")
@@ -212,30 +208,39 @@
 						(pin
 							(num "2")
 						)
+						(pin
+							(num "3")
+						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "D2")
-			(value "LED")
-			(footprint "LED_THT:LED_D5.0mm")
-			(description "Light emitting diode")
+			(value "1N4001")
+			(footprint "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
+			(datasheet "http://www.vishay.com/docs/88503/1n4001.pdf")
+			(description "50V 1A General Purpose Rectifier Diode, DO-41")
 			(fields
+				(field
+					(name "Sim.Device") "D")
 				(field
 					(name "Sim.Pins") "1=K 2=A")
 				(field
-					(name "Footprint") "LED_THT:LED_D5.0mm")
+					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "http://www.vishay.com/docs/88503/1n4001.pdf")
 				(field
-					(name "Description") "Light emitting diode")
+					(name "Description") "50V 1A General Purpose Rectifier Diode, DO-41")
 			)
 			(libsource
-				(lib "Device")
-				(part "LED")
-				(description "Light emitting diode")
+				(lib "Diode")
+				(part "1N4001")
+				(description "50V 1A General Purpose Rectifier Diode, DO-41")
+			)
+			(property
+				(name "Sim.Device")
+				(value "D")
 			)
 			(property
 				(name "Sim.Pins")
@@ -251,17 +256,202 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "LED diode")
+				(value "diode")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "LED* LED_SMD:* LED_THT:*")
+				(value "D*DO?41*")
 			)
 			(sheetpath
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2c83eee9-9415-4e9b-81a2-929dda8859a1")
+			(tstamps "dc1c2f95-7880-4594-b963-c32b04651a2b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "D_Dual_CommonCathode_AAK_Parallel")
+			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(description "Dual diode, common cathode on pin 1")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Dual diode, common cathode on pin 1")
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Dual_CommonCathode_AAK_Parallel")
+				(description "Dual diode, common cathode on pin 1")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a80d4581-a298-47be-99bb-4d7d60427ff9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "1N4001")
+			(footprint "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
+			(datasheet "http://www.vishay.com/docs/88503/1n4001.pdf")
+			(description "50V 1A General Purpose Rectifier Diode, DO-41")
+			(fields
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+				(field
+					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet") "http://www.vishay.com/docs/88503/1n4001.pdf")
+				(field
+					(name "Description") "50V 1A General Purpose Rectifier Diode, DO-41")
+			)
+			(libsource
+				(lib "Diode")
+				(part "1N4001")
+				(description "50V 1A General Purpose Rectifier Diode, DO-41")
+			)
+			(property
+				(name "Sim.Device")
+				(value "D")
+			)
+			(property
+				(name "Sim.Pins")
+				(value "1=K 2=A")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*DO?41*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "36ff5314-cfb2-49b6-886c-65da32033630")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D5")
+			(value "1N4001")
+			(footprint "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
+			(datasheet "http://www.vishay.com/docs/88503/1n4001.pdf")
+			(description "50V 1A General Purpose Rectifier Diode, DO-41")
+			(fields
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+				(field
+					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
+				(field
+					(name "Datasheet") "http://www.vishay.com/docs/88503/1n4001.pdf")
+				(field
+					(name "Description") "50V 1A General Purpose Rectifier Diode, DO-41")
+			)
+			(libsource
+				(lib "Diode")
+				(part "1N4001")
+				(description "50V 1A General Purpose Rectifier Diode, DO-41")
+			)
+			(property
+				(name "Sim.Device")
+				(value "D")
+			)
+			(property
+				(name "Sim.Pins")
+				(value "1=K 2=A")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*DO?41*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6e167a68-f89c-4539-ac76-be8ca035a7c6")
 			(units
 				(unit
 					(name "A")
@@ -487,23 +677,23 @@
 			)
 		)
 		(comp
-			(ref "HS1")
-			(value "Heatsink")
-			(footprint "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm")
-			(description "Heatsink")
+			(ref "FAN1_MOSFET1")
+			(value "IRF4905")
+			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(datasheet "http://www.infineon.com/dgdl/irf4905.pdf?fileId=5546d462533600a4015355e32165197c")
+			(description "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB")
 			(fields
 				(field
-					(name "Footprint") "Heatsink:Heatsink_Fischer_FK224xx2201_25x8.3mm")
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "http://www.infineon.com/dgdl/irf4905.pdf?fileId=5546d462533600a4015355e32165197c")
 				(field
-					(name "Description") "Heatsink")
+					(name "Description") "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB")
 			)
 			(libsource
-				(lib "Mechanical")
-				(part "Heatsink")
-				(description "Heatsink")
+				(lib "Transistor_FET")
+				(part "IRF4905")
+				(description "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB")
 			)
 			(property
 				(name "Sheetname")
@@ -515,21 +705,88 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "thermal heat temperature")
+				(value "Single P-Channel HEXFET Power MOSFET")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "Heatsink_*")
+				(value "TO?220*")
 			)
 			(sheetpath
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1800db30-c807-4a14-b69b-bda27fe23e88")
+			(tstamps "a06e8798-c863-4f4b-ace0-aa5ad8d6a208")
 			(units
 				(unit
 					(name "A")
-					(pins)
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "FAN_MOSFET1")
+			(value "IRF4905")
+			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(datasheet "http://www.infineon.com/dgdl/irf4905.pdf?fileId=5546d462533600a4015355e32165197c")
+			(description "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+				(field
+					(name "Datasheet") "http://www.infineon.com/dgdl/irf4905.pdf?fileId=5546d462533600a4015355e32165197c")
+				(field
+					(name "Description") "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB")
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "IRF4905")
+				(description "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Single P-Channel HEXFET Power MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?220*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ce5f75f2-ec3a-421f-92ab-2c75bbb04251")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
 				)
 			)
 		)
@@ -589,22 +846,22 @@
 		)
 		(comp
 			(ref "J2")
-			(value "P_M_MOSFET")
-			(footprint "Connector:FanPinHeader_1x03_P2.54mm_Vertical")
-			(description "Generic connector, single row, 01x03, script generated")
+			(value "CH IN")
+			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
+			(description "Generic connector, single row, 01x02, script generated")
 			(fields
 				(field
-					(name "Footprint") "Connector:FanPinHeader_1x03_P2.54mm_Vertical")
+					(name "Footprint") "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic connector, single row, 01x03, script generated")
+					(name "Description") "Generic connector, single row, 01x02, script generated")
 			)
 			(libsource
 				(lib "Connector")
-				(part "Conn_01x03_Pin")
-				(description "Generic connector, single row, 01x03, script generated")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
 			)
 			(property
 				(name "Sheetname")
@@ -626,7 +883,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "22551a6f-47da-492b-bbd3-db8eed6cffc1")
+			(tstamps "354f71f7-fd78-45b4-9afd-e84c8116125d")
 			(units
 				(unit
 					(name "A")
@@ -636,9 +893,6 @@
 						)
 						(pin
 							(num "2")
-						)
-						(pin
-							(num "3")
 						)
 					)
 				)
@@ -646,22 +900,22 @@
 		)
 		(comp
 			(ref "J3")
-			(value "TEM_SE1")
-			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
-			(description "Generic connector, single row, 01x03, script generated")
+			(value "BUCK2 IN")
+			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
+			(description "Generic connector, single row, 01x02, script generated")
 			(fields
 				(field
-					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+					(name "Footprint") "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic connector, single row, 01x03, script generated")
+					(name "Description") "Generic connector, single row, 01x02, script generated")
 			)
 			(libsource
 				(lib "Connector")
-				(part "Conn_01x03_Pin")
-				(description "Generic connector, single row, 01x03, script generated")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
 			)
 			(property
 				(name "Sheetname")
@@ -683,7 +937,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "56fac910-51e8-4646-a5f8-b1a57802ba8e")
+			(tstamps "2fbd72ea-7200-400d-b1c0-ff57d8f5a481")
 			(units
 				(unit
 					(name "A")
@@ -694,21 +948,18 @@
 						(pin
 							(num "2")
 						)
-						(pin
-							(num "3")
-						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "J4")
-			(value "FAN1_MOSFET")
-			(footprint "Connector:FanPinHeader_1x03_P2.54mm_Vertical")
+			(value "SBD1405")
+			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
 			(description "Generic connector, single row, 01x03, script generated")
 			(fields
 				(field
-					(name "Footprint") "Connector:FanPinHeader_1x03_P2.54mm_Vertical")
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -740,7 +991,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e467c210-ac2f-4fb6-a27e-61bc44fee31f")
+			(tstamps "f2354e9d-4158-4818-bb3a-001f4d857e59")
 			(units
 				(unit
 					(name "A")
@@ -760,22 +1011,22 @@
 		)
 		(comp
 			(ref "J5")
-			(value "TEM_SE2")
-			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
-			(description "Generic connector, single row, 01x03, script generated")
+			(value "CH OUT")
+			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
+			(description "Generic connector, single row, 01x02, script generated")
 			(fields
 				(field
-					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+					(name "Footprint") "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic connector, single row, 01x03, script generated")
+					(name "Description") "Generic connector, single row, 01x02, script generated")
 			)
 			(libsource
 				(lib "Connector")
-				(part "Conn_01x03_Pin")
-				(description "Generic connector, single row, 01x03, script generated")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
 			)
 			(property
 				(name "Sheetname")
@@ -797,7 +1048,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "34391f23-a46e-40f3-aaf6-0ebf3826417a")
+			(tstamps "7cac6f80-9ccf-4baf-a896-6a220703e5f0")
 			(units
 				(unit
 					(name "A")
@@ -807,9 +1058,6 @@
 						)
 						(pin
 							(num "2")
-						)
-						(pin
-							(num "3")
 						)
 					)
 				)
@@ -817,22 +1065,22 @@
 		)
 		(comp
 			(ref "J6")
-			(value "FAN2_MOSFET")
-			(footprint "Connector:FanPinHeader_1x03_P2.54mm_Vertical")
-			(description "Generic connector, single row, 01x03, script generated")
+			(value "BUCK2 OUT")
+			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
+			(description "Generic connector, single row, 01x02, script generated")
 			(fields
 				(field
-					(name "Footprint") "Connector:FanPinHeader_1x03_P2.54mm_Vertical")
+					(name "Footprint") "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Generic connector, single row, 01x03, script generated")
+					(name "Description") "Generic connector, single row, 01x02, script generated")
 			)
 			(libsource
 				(lib "Connector")
-				(part "Conn_01x03_Pin")
-				(description "Generic connector, single row, 01x03, script generated")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
 			)
 			(property
 				(name "Sheetname")
@@ -854,7 +1102,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "82c9d004-1798-4f8b-b8a4-3f9f503814b9")
+			(tstamps "0f082071-fa32-4422-92aa-c973f333226f")
 			(units
 				(unit
 					(name "A")
@@ -865,21 +1113,72 @@
 						(pin
 							(num "2")
 						)
-						(pin
-							(num "3")
-						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "J7")
-			(value "LED_DIS")
-			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+			(value "BAT")
+			(footprint "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type171_RT13702HBWC_1x02_P7.50mm_Horizontal")
+			(description "Generic connector, single row, 01x02, script generated")
+			(fields
+				(field
+					(name "Footprint") "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type171_RT13702HBWC_1x02_P7.50mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "430b85cb-62e4-4c7d-b2aa-d4f7d1fed286")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J8")
+			(value "BUCK")
+			(footprint "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type171_RT13704HBWC_1x04_P7.50mm_Horizontal")
 			(description "Generic connector, single row, 01x04, script generated")
 			(fields
 				(field
-					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical")
+					(name "Footprint") "TerminalBlock_MetzConnect:TerminalBlock_MetzConnect_Type171_RT13704HBWC_1x04_P7.50mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -911,7 +1210,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3ee6cb50-5a00-4c0b-ad28-3e57890f48f6")
+			(tstamps "e4a76149-c004-48df-83fa-4f1a5e8e098e")
 			(units
 				(unit
 					(name "A")
@@ -933,7 +1232,400 @@
 			)
 		)
 		(comp
-			(ref "J8")
+			(ref "J9")
+			(value "Conn_01x02_Pin")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(description "Generic connector, single row, 01x02, script generated")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ccf6c263-9728-41d2-9e6a-43b5ce438845")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J10")
+			(value "Conn_01x02_Pin")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(description "Generic connector, single row, 01x02, script generated")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a4c1cb1a-0864-4d02-beb0-534405c79c14")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J11")
+			(value "Conn_01x02_Pin")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(description "Generic connector, single row, 01x02, script generated")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x02_Pin")
+				(description "Generic connector, single row, 01x02, script generated")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dc049ff2-4478-4248-b5a6-14bbcc716434")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J12")
+			(value "TEM_SEN1")
+			(footprint "Connector_PinHeader_1.00mm:PinHeader_1x03_P1.00mm_Vertical")
+			(description "Generic connector, single row, 01x03, script generated")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_1.00mm:PinHeader_1x03_P1.00mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x03, script generated")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x03_Pin")
+				(description "Generic connector, single row, 01x03, script generated")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bb2acf60-f3b9-463a-a3c0-c91d37dfc34b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J13")
+			(value "TEM_SEN2")
+			(footprint "Connector_PinHeader_1.00mm:PinHeader_1x03_P1.00mm_Vertical")
+			(description "Generic connector, single row, 01x03, script generated")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_1.00mm:PinHeader_1x03_P1.00mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x03, script generated")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x03_Pin")
+				(description "Generic connector, single row, 01x03, script generated")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0e3f0e83-952e-4f63-9776-0443141947c2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J14")
+			(value "TEM_SEN3")
+			(footprint "Connector_PinHeader_1.00mm:PinHeader_1x03_P1.00mm_Vertical")
+			(description "Generic connector, single row, 01x03, script generated")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_1.00mm:PinHeader_1x03_P1.00mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x03, script generated")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x03_Pin")
+				(description "Generic connector, single row, 01x03, script generated")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9a19298d-13da-4539-9b2e-53c586b0cc86")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J15")
+			(value "LED_DISPLAY")
+			(footprint "Connector_PinHeader_1.00mm:PinHeader_1x04_P1.00mm_Vertical")
+			(description "Generic connector, single row, 01x04, script generated")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_1.00mm:PinHeader_1x04_P1.00mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x04, script generated")
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_01x04_Pin")
+				(description "Generic connector, single row, 01x04, script generated")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9eb252e2-5ed0-40dc-a728-d58bca434dd7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J16")
 			(value "P_M_IN")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 			(description "Generic connector, single row, 01x02, script generated")
@@ -987,7 +1679,7 @@
 			)
 		)
 		(comp
-			(ref "J9")
+			(ref "J17")
 			(value "FAN1_IN")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 			(description "Generic connector, single row, 01x02, script generated")
@@ -1041,7 +1733,7 @@
 			)
 		)
 		(comp
-			(ref "J10")
+			(ref "J18")
 			(value "FAN2_IN")
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
 			(description "Generic connector, single row, 01x02, script generated")
@@ -1096,12 +1788,12 @@
 		)
 		(comp
 			(ref "L1")
-			(value "L")
-			(footprint "Inductor_THT:L_Axial_L14.5mm_D5.8mm_P20.32mm_Horizontal_Fastron_HBCC")
+			(value "100 uH")
+			(footprint "Connector_PinHeader_1.00mm:PinHeader_1x01_P1.00mm_Vertical")
 			(description "Inductor")
 			(fields
 				(field
-					(name "Footprint") "Inductor_THT:L_Axial_L14.5mm_D5.8mm_P20.32mm_Horizontal_Fastron_HBCC")
+					(name "Footprint") "Connector_PinHeader_1.00mm:PinHeader_1x01_P1.00mm_Vertical")
 				(field
 					(name "Datasheet")
 				)
@@ -1133,7 +1825,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d54c7012-01cf-44c6-b1dc-40c45ef5aecf")
+			(tstamps "5b111448-391e-4fc6-a904-3abe0bb27086")
 			(units
 				(unit
 					(name "A")
@@ -1149,8 +1841,338 @@
 			)
 		)
 		(comp
+			(ref "PM_MOSFET1")
+			(value "IRF4905")
+			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(datasheet "http://www.infineon.com/dgdl/irf4905.pdf?fileId=5546d462533600a4015355e32165197c")
+			(description "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+				(field
+					(name "Datasheet") "http://www.infineon.com/dgdl/irf4905.pdf?fileId=5546d462533600a4015355e32165197c")
+				(field
+					(name "Description") "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB")
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "IRF4905")
+				(description "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Single P-Channel HEXFET Power MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?220*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f5b75757-e0fa-49cf-9c5a-ce8852284b6b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "IRLZ44N")
+			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(datasheet "http://www.irf.com/product-info/datasheets/data/irlz44n.pdf")
+			(description "47A Id, 55V Vds, 22mOhm Rds Single N-Channel HEXFET Power MOSFET, TO-220AB")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+				(field
+					(name "Datasheet") "http://www.irf.com/product-info/datasheets/data/irlz44n.pdf")
+				(field
+					(name "Description") "47A Id, 55V Vds, 22mOhm Rds Single N-Channel HEXFET Power MOSFET, TO-220AB")
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "IRLZ44N")
+				(description "47A Id, 55V Vds, 22mOhm Rds Single N-Channel HEXFET Power MOSFET, TO-220AB")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "N-Channel HEXFET MOSFET Logic-Level")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?220*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "faa75f79-a429-4076-94ad-fccbf95243f5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "R1")
-			(value "R")
+			(value "100kOhm")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e9d98a92-a536-4e24-9965-f1704c7359d1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "15kOhm")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b154b73e-cd51-400f-be00-b40007a347e4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "100kOhm")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b89e6de1-72e6-4980-9e18-24d01c6986ce")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "22kOhm")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "MEDICOOL.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f052b8e2-c88d-4ddf-9e88-40c96736e8e5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "10 kohm")
 			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -1203,8 +2225,8 @@
 			)
 		)
 		(comp
-			(ref "R2")
-			(value "R")
+			(ref "R6")
+			(value "10 kohm")
 			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -1257,8 +2279,8 @@
 			)
 		)
 		(comp
-			(ref "R3")
-			(value "R")
+			(ref "R7")
+			(value "10 kohm")
 			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
 			(description "Resistor")
 			(fields
@@ -1311,229 +2333,13 @@
 			)
 		)
 		(comp
-			(ref "R4")
-			(value "R")
-			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Root")
-			)
-			(property
-				(name "Sheetfile")
-				(value "MEDICOOL.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "f7b9f0cb-21cf-4bba-80e6-9a199aa3699c")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R5")
-			(value "R")
-			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Root")
-			)
-			(property
-				(name "Sheetfile")
-				(value "MEDICOOL.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "4a6efa66-25f8-4f2c-b564-b71c56df1aa8")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R6")
-			(value "R_Trim")
-			(footprint "Potentiometer_THT:Potentiometer_ACP_CA6-H2,5_Horizontal")
-			(description "Trimmable resistor (preset resistor)")
-			(fields
-				(field
-					(name "Footprint") "Potentiometer_THT:Potentiometer_ACP_CA6-H2,5_Horizontal")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Trimmable resistor (preset resistor)")
-			)
-			(libsource
-				(lib "Device")
-				(part "R_Trim")
-				(description "Trimmable resistor (preset resistor)")
-			)
-			(property
-				(name "Sheetname")
-				(value "Root")
-			)
-			(property
-				(name "Sheetfile")
-				(value "MEDICOOL.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor variable potentiometer trimmer")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "4849d0fe-b330-4459-aca9-727e8479b266")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R7")
-			(value "R")
-			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Root")
-			)
-			(property
-				(name "Sheetfile")
-				(value "MEDICOOL.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "4cbf19fb-b09f-4461-8f1b-27318f78a13a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "R8")
-			(value "R")
-			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+			(value "150 OHM")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -1565,7 +2371,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "973299cc-5ad2-490c-bc9c-fdb945dc0eac")
+			(tstamps "ed92d180-0924-4cf2-b482-8bd9b44a1a57")
 			(units
 				(unit
 					(name "A")
@@ -1582,12 +2388,12 @@
 		)
 		(comp
 			(ref "R9")
-			(value "R")
-			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+			(value "10 kOhm")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -1619,7 +2425,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c4acda31-feca-4e9e-9f7d-10aab9eec197")
+			(tstamps "71d4c587-afca-4273-8cf6-b8be947de1d0")
 			(units
 				(unit
 					(name "A")
@@ -1636,12 +2442,12 @@
 		)
 		(comp
 			(ref "R10")
-			(value "R")
-			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+			(value "150 OHM")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -1673,7 +2479,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fdd62ab5-dd6b-4d39-8b76-cbfe2dd30bb4")
+			(tstamps "d3db61f3-079f-45a6-b969-7e9126bf7dc2")
 			(units
 				(unit
 					(name "A")
@@ -1690,12 +2496,12 @@
 		)
 		(comp
 			(ref "R11")
-			(value "R")
-			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+			(value "10 kOhm")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -1727,7 +2533,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1b0983dc-8c90-41bc-8157-9b7babaa1c59")
+			(tstamps "2af47f6f-0f35-4e56-ad82-4fbdffad1a2a")
 			(units
 				(unit
 					(name "A")
@@ -1744,12 +2550,12 @@
 		)
 		(comp
 			(ref "R12")
-			(value "R")
-			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+			(value "4.7 kOhm")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -1781,7 +2587,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cc66e804-4367-4aab-8d9b-6d8e882312cc")
+			(tstamps "2735a80a-e969-499e-8a1d-5e131a1aa8dc")
 			(units
 				(unit
 					(name "A")
@@ -1798,12 +2604,12 @@
 		)
 		(comp
 			(ref "R13")
-			(value "R")
-			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+			(value "150 OHM")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -1835,7 +2641,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4b904f6d-89ce-4a8d-9125-82c8a628def1")
+			(tstamps "1a01e7da-4d32-44d6-ba56-7b0576b7aa64")
 			(units
 				(unit
 					(name "A")
@@ -1852,12 +2658,12 @@
 		)
 		(comp
 			(ref "R14")
-			(value "R")
-			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+			(value "10 kOhm")
+			(footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 			(description "Resistor")
 			(fields
 				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P15.24mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -1889,61 +2695,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8e3e0b57-b6ea-4132-acd5-367867e57f32")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R15")
-			(value "R")
-			(footprint "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
-			(description "Resistor")
-			(fields
-				(field
-					(name "Footprint") "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "Root")
-			)
-			(property
-				(name "Sheetfile")
-				(value "MEDICOOL.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "0f43151a-4230-4960-aa3e-89bc9f9af23e")
+			(tstamps "6b0f3772-7aaf-4b14-916c-8d74674863c6")
 			(units
 				(unit
 					(name "A")
@@ -1960,22 +2712,22 @@
 		)
 		(comp
 			(ref "SW1")
-			(value "SW_Push")
-			(footprint "Button_Switch_THT:SW_PUSH_6mm")
-			(description "Push button switch, generic, two pins")
+			(value "SW_SPST")
+			(footprint "Button_Switch_THT:SW_SPST_Omron_B3F-40xx")
+			(description "Single Pole Single Throw (SPST) switch")
 			(fields
 				(field
-					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
+					(name "Footprint") "Button_Switch_THT:SW_SPST_Omron_B3F-40xx")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Push button switch, generic, two pins")
+					(name "Description") "Single Pole Single Throw (SPST) switch")
 			)
 			(libsource
 				(lib "Switch")
-				(part "SW_Push")
-				(description "Push button switch, generic, two pins")
+				(part "SW_SPST")
+				(description "Single Pole Single Throw (SPST) switch")
 			)
 			(property
 				(name "Sheetname")
@@ -1987,182 +2739,19 @@
 			)
 			(property
 				(name "ki_keywords")
-				(value "switch normally-open pushbutton push-button")
+				(value "switch lever")
 			)
 			(sheetpath
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "26571289-e9e0-4bc9-857d-f463f7410910")
+			(tstamps "0c8eef74-8ba4-41cb-8441-97c1f385029e")
 			(units
 				(unit
 					(name "A")
 					(pins
 						(pin
 							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "SW2")
-			(value "SW_Push")
-			(footprint "Button_Switch_THT:SW_PUSH_6mm")
-			(description "Push button switch, generic, two pins")
-			(fields
-				(field
-					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Push button switch, generic, two pins")
-			)
-			(libsource
-				(lib "Switch")
-				(part "SW_Push")
-				(description "Push button switch, generic, two pins")
-			)
-			(property
-				(name "Sheetname")
-				(value "Root")
-			)
-			(property
-				(name "Sheetfile")
-				(value "MEDICOOL.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "switch normally-open pushbutton push-button")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "e4509fa2-4837-4775-aec8-7399f6cc81ae")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "SW3")
-			(value "SW_Push")
-			(footprint "Button_Switch_THT:SW_PUSH_6mm")
-			(description "Push button switch, generic, two pins")
-			(fields
-				(field
-					(name "Footprint") "Button_Switch_THT:SW_PUSH_6mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Push button switch, generic, two pins")
-			)
-			(libsource
-				(lib "Switch")
-				(part "SW_Push")
-				(description "Push button switch, generic, two pins")
-			)
-			(property
-				(name "Sheetname")
-				(value "Root")
-			)
-			(property
-				(name "Sheetfile")
-				(value "MEDICOOL.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "switch normally-open pushbutton push-button")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "06aad985-62c5-433b-9f3d-7fd5bf934e1d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U1")
-			(value "LM2596T-5")
-			(footprint "Package_TO_SOT_THT:TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical")
-			(datasheet "http://www.ti.com/lit/ds/symlink/lm2596.pdf")
-			(description "5V 3A 150kHz Step-Down Voltage Regulator, TO-220")
-			(fields
-				(field
-					(name "Footprint") "Package_TO_SOT_THT:TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical")
-				(field
-					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/lm2596.pdf")
-				(field
-					(name "Description") "5V 3A 150kHz Step-Down Voltage Regulator, TO-220")
-			)
-			(libsource
-				(lib "Regulator_Switching")
-				(part "LM2596T-5")
-				(description "5V 3A 150kHz Step-Down Voltage Regulator, TO-220")
-			)
-			(property
-				(name "Sheetname")
-				(value "Root")
-			)
-			(property
-				(name "Sheetfile")
-				(value "MEDICOOL.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Step-Down Voltage Regulator 5V 3A")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "TO?220*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "ba7f6dc9-8671-4b81-947a-4d29286ba812")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
 						)
 						(pin
 							(num "2")
@@ -2447,6 +3036,42 @@
 		)
 		(libpart
 			(lib "Device")
+			(part "D_Dual_CommonCathode_AAK_Parallel")
+			(description "Dual diode, common cathode on pin 1")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_Dual_CommonCathode_AAK_Parallel")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Dual diode, common cathode on pin 1")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "K")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
 			(part "L")
 			(description "Inductor")
 			(footprints
@@ -2478,44 +3103,6 @@
 				(pin
 					(num "2")
 					(name "2")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Device")
-			(part "LED")
-			(description "Light emitting diode")
-			(footprints
-				(fp "LED*")
-				(fp "LED_SMD:*")
-				(fp "LED_THT:*")
-			)
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "LED")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Light emitting diode")
-				(field
-					(name "Sim.Pins") "1=K 2=A")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "K")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "A")
 					(type "passive")
 				)
 			)
@@ -2555,44 +3142,10 @@
 			)
 		)
 		(libpart
-			(lib "Device")
-			(part "R_Trim")
-			(description "Trimmable resistor (preset resistor)")
-			(footprints
-				(fp "R_*")
-			)
-			(fields
-				(field
-					(name "Reference") "R")
-				(field
-					(name "Value") "R_Trim")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Trimmable resistor (preset resistor)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
 			(lib "Diode")
-			(part "1N47xxA")
-			(description "1300mW Silicon planar power Zener diodes, DO-41")
-			(docs "https://www.vishay.com/docs/85816/1n4728a.pdf")
+			(part "1N4001")
+			(description "50V 1A General Purpose Rectifier Diode, DO-41")
+			(docs "http://www.vishay.com/docs/88503/1n4001.pdf")
 			(footprints
 				(fp "D*DO?41*")
 			)
@@ -2600,13 +3153,17 @@
 				(field
 					(name "Reference") "D")
 				(field
-					(name "Value") "1N47xxA")
+					(name "Value") "1N4001")
 				(field
 					(name "Footprint") "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal")
 				(field
-					(name "Datasheet") "https://www.vishay.com/docs/85816/1n4728a.pdf")
+					(name "Datasheet") "http://www.vishay.com/docs/88503/1n4001.pdf")
 				(field
-					(name "Description") "1300mW Silicon planar power Zener diodes, DO-41")
+					(name "Description") "50V 1A General Purpose Rectifier Diode, DO-41")
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
 			)
 			(pins
 				(pin
@@ -2622,17 +3179,14 @@
 			)
 		)
 		(libpart
-			(lib "Mechanical")
-			(part "Heatsink")
-			(description "Heatsink")
-			(footprints
-				(fp "Heatsink_*")
-			)
+			(lib "Switch")
+			(part "SW_SPST")
+			(description "Single Pole Single Throw (SPST) switch")
 			(fields
 				(field
-					(name "Reference") "HS")
+					(name "Reference") "SW")
 				(field
-					(name "Value") "Heatsink")
+					(name "Value") "SW_SPST")
 				(field
 					(name "Footprint")
 				)
@@ -2640,84 +3194,93 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Heatsink")
+					(name "Description") "Single Pole Single Throw (SPST) switch")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "B")
+					(type "passive")
+				)
 			)
 		)
 		(libpart
-			(lib "Regulator_Switching")
-			(part "LM2596T-5")
-			(description "5V 3A 150kHz Step-Down Voltage Regulator, TO-220")
-			(docs "http://www.ti.com/lit/ds/symlink/lm2596.pdf")
+			(lib "Transistor_FET")
+			(part "IRF4905")
+			(description "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB")
+			(docs "http://www.infineon.com/dgdl/irf4905.pdf?fileId=5546d462533600a4015355e32165197c")
 			(footprints
 				(fp "TO?220*")
 			)
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "Q")
 				(field
-					(name "Value") "LM2596T-5")
+					(name "Value") "IRF4905")
 				(field
-					(name "Footprint") "Package_TO_SOT_THT:TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical")
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
 				(field
-					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/lm2596.pdf")
+					(name "Datasheet") "http://www.infineon.com/dgdl/irf4905.pdf?fileId=5546d462533600a4015355e32165197c")
 				(field
-					(name "Description") "5V 3A 150kHz Step-Down Voltage Regulator, TO-220")
+					(name "Description") "-74A Id, -55V Vds, Single P-Channel HEXFET Power MOSFET, 20mOhm Ron, TO-220AB")
 			)
 			(pins
 				(pin
 					(num "1")
-					(name "VIN")
-					(type "power_in")
+					(name "G")
+					(type "input")
 				)
 				(pin
 					(num "2")
-					(name "OUT")
-					(type "output")
+					(name "D")
+					(type "passive")
 				)
 				(pin
 					(num "3")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "4")
-					(name "FB")
-					(type "input")
-				)
-				(pin
-					(num "5")
-					(name "~{ON}/OFF")
-					(type "input")
+					(name "S")
+					(type "passive")
 				)
 			)
 		)
 		(libpart
-			(lib "Switch")
-			(part "SW_Push")
-			(description "Push button switch, generic, two pins")
+			(lib "Transistor_FET")
+			(part "IRLZ44N")
+			(description "47A Id, 55V Vds, 22mOhm Rds Single N-Channel HEXFET Power MOSFET, TO-220AB")
+			(docs "http://www.irf.com/product-info/datasheets/data/irlz44n.pdf")
+			(footprints
+				(fp "TO?220*")
+			)
 			(fields
 				(field
-					(name "Reference") "SW")
+					(name "Reference") "Q")
 				(field
-					(name "Value") "SW_Push")
+					(name "Value") "IRLZ44N")
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "http://www.irf.com/product-info/datasheets/data/irlz44n.pdf")
 				(field
-					(name "Description") "Push button switch, generic, two pins")
+					(name "Description") "47A Id, 55V Vds, 22mOhm Rds Single N-Channel HEXFET Power MOSFET, TO-220AB")
 			)
 			(pins
 				(pin
 					(num "1")
-					(name "1")
-					(type "passive")
+					(name "G")
+					(type "input")
 				)
 				(pin
 					(num "2")
-					(name "2")
+					(name "D")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "S")
 					(type "passive")
 				)
 			)
@@ -2737,25 +3300,144 @@
 			(uri "${KICAD10_SYMBOL_DIR}/Diode.kicad_sym")
 		)
 		(library
-			(logical "Mechanical")
-			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
-		)
-		(library
-			(logical "Regulator_Switching")
-			(uri "${KICAD10_SYMBOL_DIR}/Regulator_Switching.kicad_sym")
-		)
-		(library
 			(logical "Switch")
 			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
+		)
+		(library
+			(logical "Transistor_FET")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym")
 		)
 	)
 	(nets
 		(net
 			(code "1")
-			(name "/BU_IN")
+			(name "/SCL")
 			(class "Default")
 			(node
-				(ref "J10")
+				(ref "J15")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "esp32_R1")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "/SDA")
+			(class "Default")
+			(node
+				(ref "J15")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "esp32_R1")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "FAN1_MOSFET1")
+				(pin "3")
+				(pinfunction "S_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "FAN_MOSFET1")
+				(pin "3")
+				(pinfunction "S_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J12")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J12")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J13")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J13")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J14")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J14")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J15")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J15")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
 				(pin "2")
 				(pinfunction "Pin_2_2")
 				(pintype "passive")
@@ -2767,19 +3449,157 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J9")
+				(ref "J8")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "PM_MOSFET1")
+				(pin "3")
+				(pinfunction "S_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
 				(pin "2")
-				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "esp32_R1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "2")
-			(name "/BU_OUT")
+			(code "4")
+			(name "Net-(D1-K)")
 			(class "Default")
 			(node
-				(ref "C2")
+				(ref "D1")
 				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "3")
+				(pinfunction "K_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J8")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "5")
+			(name "Net-(D2-A)")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "D_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "Net-(D2-K)")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "Net-(D3-K)")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "3")
+				(pinfunction "K_3")
 				(pintype "passive")
 			)
 			(node
@@ -2789,13 +3609,206 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R4")
-				(pin "1")
+				(ref "PM_MOSFET1")
+				(pin "2")
+				(pinfunction "D_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "Net-(D4-A)")
+			(class "Default")
+			(node
+				(ref "D4")
+				(pin "2")
+				(pinfunction "A_2")
 				(pintype "passive")
 			)
 			(node
-				(ref "R7")
+				(ref "FAN_MOSFET1")
+				(pin "2")
+				(pinfunction "D_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J17")
 				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "Net-(D4-K)")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D5")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J16")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J17")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J18")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "Net-(D5-A)")
+			(class "Default")
+			(node
+				(ref "D5")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "FAN1_MOSFET1")
+				(pin "2")
+				(pinfunction "D_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J18")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "Net-(FAN1_MOSFET1-G)")
+			(class "Default")
+			(node
+				(ref "FAN1_MOSFET1")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "Net-(FAN_MOSFET1-G)")
+			(class "Default")
+			(node
+				(ref "FAN_MOSFET1")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "Net-(J4-Pin_1)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "Net-(J4-Pin_2)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "Net-(J6-Pin_1)")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
 			(node
@@ -2806,55 +3819,146 @@
 			)
 		)
 		(net
-			(code "3")
-			(name "/G1")
+			(code "16")
+			(name "Net-(J7-Pin_1)")
 			(class "Default")
 			(node
-				(ref "J2")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R11")
+				(ref "J7")
 				(pin "1")
+				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
 			(node
-				(ref "R8")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "4")
-			(name "/G2")
-			(class "Default")
-			(node
-				(ref "J4")
+				(ref "Q1")
 				(pin "3")
-				(pinfunction "Pin_3_3")
+				(pinfunction "S_3")
 				(pintype "passive")
 			)
 			(node
-				(ref "R13")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R15")
+				(ref "R3")
 				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "5")
-			(name "/G3")
+			(code "17")
+			(name "Net-(J9-Pin_1)")
 			(class "Default")
 			(node
-				(ref "J6")
-				(pin "3")
-				(pinfunction "Pin_3_3")
+				(ref "J9")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "Net-(J9-Pin_2)")
+			(class "Default")
+			(node
+				(ref "J9")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "esp32_l1")
+				(pin "13")
+				(pinfunction "Pin_13_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "Net-(J10-Pin_1)")
+			(class "Default")
+			(node
+				(ref "J10")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "Net-(J10-Pin_2)")
+			(class "Default")
+			(node
+				(ref "J10")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "esp32_l1")
+				(pin "12")
+				(pinfunction "Pin_12_12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "Net-(J11-Pin_1)")
+			(class "Default")
+			(node
+				(ref "J11")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "Net-(J11-Pin_2)")
+			(class "Default")
+			(node
+				(ref "J11")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "esp32_l1")
+				(pin "15")
+				(pinfunction "Pin_15_15")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "Net-(J12-Pin_2)")
+			(class "Default")
+			(node
+				(ref "J12")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J13")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J14")
+				(pin "2")
+				(pinfunction "Pin_2_2")
 				(pintype "passive")
 			)
 			(node
@@ -2863,15 +3967,155 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R9")
-				(pin "2")
+				(ref "esp32_R1")
+				(pin "13")
+				(pinfunction "Pin_13_13")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "6")
-			(name "/S_OUT1")
+			(code "24")
+			(name "Net-(J16-Pin_1)")
 			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J16")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "Net-(PM_MOSFET1-G)")
+			(class "Default")
+			(node
+				(ref "PM_MOSFET1")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "Net-(esp32_l1-Pin_5)")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "esp32_l1")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "Net-(esp32_l1-Pin_6)")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "esp32_l1")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "Net-(esp32_l1-Pin_9)")
+			(class "Default")
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "esp32_l1")
+				(pin "9")
+				(pinfunction "Pin_9_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "Net-(esp32_l1-Pin_10)")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "esp32_l1")
+				(pin "10")
+				(pinfunction "Pin_10_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "Net-(esp32_l1-Pin_11)")
+			(class "Default")
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "esp32_l1")
+				(pin "11")
+				(pinfunction "Pin_11_11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "VCC")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "J2")
 				(pin "1")
@@ -2884,552 +4128,14 @@
 				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
-		)
-		(net
-			(code "7")
-			(name "/S_OUT2")
-			(class "Default")
-			(node
-				(ref "J4")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J9")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "8")
-			(name "/S_OUT3")
-			(class "Default")
-			(node
-				(ref "J10")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J6")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "9")
-			(name "GND")
-			(class "Default")
-			(node
-				(ref "C1")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C2")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D1")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D2")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R6")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "3")
-				(pinfunction "GND_3")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U1")
-				(pin "5")
-				(pinfunction "~{ON}/OFF_5")
-				(pintype "input")
-			)
-			(node
-				(ref "esp32_R1")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "10")
-			(name "Net-(D1-K)")
-			(class "Default")
-			(node
-				(ref "D1")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "L1")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "2")
-				(pinfunction "OUT_2")
-				(pintype "output")
-			)
-		)
-		(net
-			(code "11")
-			(name "Net-(D2-A)")
-			(class "Default")
-			(node
-				(ref "D2")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R7")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "12")
-			(name "Net-(J3-Pin_1)")
-			(class "Default")
-			(node
-				(ref "J3")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R10")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "13")
-			(name "Net-(J3-Pin_2)")
-			(class "Default")
-			(node
-				(ref "J3")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_R1")
-				(pin "12")
-				(pinfunction "Pin_12_12")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "14")
-			(name "Net-(J3-Pin_3)")
-			(class "Default")
-			(node
-				(ref "J3")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "J5")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "J7")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "15")
-			(name "Net-(J5-Pin_1)")
-			(class "Default")
-			(node
-				(ref "J5")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R14")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "16")
-			(name "Net-(J5-Pin_2)")
-			(class "Default")
-			(node
-				(ref "J5")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_R1")
-				(pin "11")
-				(pinfunction "Pin_11_11")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "17")
-			(name "Net-(J7-Pin_2)")
-			(class "Default")
-			(node
-				(ref "J7")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
 			(node
 				(ref "R1")
 				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R10")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R14")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R2")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R3")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_l1")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "18")
-			(name "Net-(J7-Pin_3)")
-			(class "Default")
-			(node
-				(ref "J7")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_R1")
-				(pin "16")
-				(pinfunction "Pin_16_16")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "19")
-			(name "Net-(J7-Pin_4)")
-			(class "Default")
-			(node
-				(ref "J7")
-				(pin "4")
-				(pinfunction "Pin_4_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_R1")
-				(pin "13")
-				(pinfunction "Pin_13_13")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "20")
-			(name "Net-(R1-Pad2)")
-			(class "Default")
-			(node
-				(ref "R1")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "SW1")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "21")
-			(name "Net-(R2-Pad2)")
-			(class "Default")
-			(node
-				(ref "R2")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "SW2")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "22")
-			(name "Net-(R3-Pad2)")
-			(class "Default")
-			(node
-				(ref "R3")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "SW3")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "23")
-			(name "Net-(R5-Pad2)")
-			(class "Default")
-			(node
-				(ref "R5")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R6")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "24")
-			(name "Net-(U1-FB)")
-			(class "Default")
-			(node
-				(ref "R4")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R5")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "4")
-				(pinfunction "FB_4")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "25")
-			(name "Net-(esp32_R1-Pin_6)")
-			(class "Default")
-			(node
-				(ref "R8")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_R1")
-				(pin "6")
-				(pinfunction "Pin_6_6")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "26")
-			(name "Net-(esp32_R1-Pin_7)")
-			(class "Default")
-			(node
-				(ref "R11")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R12")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R15")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_R1")
-				(pin "7")
-				(pinfunction "Pin_7_7")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "27")
-			(name "Net-(esp32_R1-Pin_8)")
-			(class "Default")
-			(node
-				(ref "R13")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_R1")
-				(pin "8")
-				(pinfunction "Pin_8_8")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "28")
-			(name "Net-(esp32_R1-Pin_9)")
-			(class "Default")
-			(node
-				(ref "R9")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_R1")
-				(pin "9")
-				(pinfunction "Pin_9_9")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "29")
-			(name "Net-(esp32_l1-Pin_5)")
-			(class "Default")
-			(node
-				(ref "SW1")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_l1")
-				(pin "5")
-				(pinfunction "Pin_5_5")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "30")
-			(name "Net-(esp32_l1-Pin_6)")
-			(class "Default")
-			(node
-				(ref "SW2")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_l1")
-				(pin "6")
-				(pinfunction "Pin_6_6")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "31")
-			(name "Net-(esp32_l1-Pin_7)")
-			(class "Default")
-			(node
-				(ref "SW3")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "esp32_l1")
-				(pin "7")
-				(pinfunction "Pin_7_7")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "32")
-			(name "VCC")
-			(class "Default")
-			(node
-				(ref "C1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J2")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J4")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J6")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "1")
-				(pinfunction "VIN_1")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "33")
 			(name "unconnected-(esp32_R1-Pin_2-Pad2)")
 			(class "Default")
 			(node
@@ -3440,7 +4146,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "33")
 			(name "unconnected-(esp32_R1-Pin_3-Pad3)")
 			(class "Default")
 			(node
@@ -3451,7 +4157,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "34")
 			(name "unconnected-(esp32_R1-Pin_4-Pad4)")
 			(class "Default")
 			(node
@@ -3462,18 +4168,40 @@
 			)
 		)
 		(net
-			(code "36")
-			(name "unconnected-(esp32_R1-Pin_5-Pad5)")
+			(code "35")
+			(name "unconnected-(esp32_R1-Pin_7-Pad7)")
 			(class "Default")
 			(node
 				(ref "esp32_R1")
-				(pin "5")
-				(pinfunction "Pin_5_5")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "36")
+			(name "unconnected-(esp32_R1-Pin_8-Pad8)")
+			(class "Default")
+			(node
+				(ref "esp32_R1")
+				(pin "8")
+				(pinfunction "Pin_8_8")
 				(pintype "passive+no_connect")
 			)
 		)
 		(net
 			(code "37")
+			(name "unconnected-(esp32_R1-Pin_9-Pad9)")
+			(class "Default")
+			(node
+				(ref "esp32_R1")
+				(pin "9")
+				(pinfunction "Pin_9_9")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "38")
 			(name "unconnected-(esp32_R1-Pin_10-Pad10)")
 			(class "Default")
 			(node
@@ -3484,7 +4212,29 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "39")
+			(name "unconnected-(esp32_R1-Pin_11-Pad11)")
+			(class "Default")
+			(node
+				(ref "esp32_R1")
+				(pin "11")
+				(pinfunction "Pin_11_11")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "40")
+			(name "unconnected-(esp32_R1-Pin_12-Pad12)")
+			(class "Default")
+			(node
+				(ref "esp32_R1")
+				(pin "12")
+				(pinfunction "Pin_12_12")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "41")
 			(name "unconnected-(esp32_R1-Pin_14-Pad14)")
 			(class "Default")
 			(node
@@ -3495,7 +4245,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "42")
 			(name "unconnected-(esp32_R1-Pin_15-Pad15)")
 			(class "Default")
 			(node
@@ -3506,7 +4256,18 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "43")
+			(name "unconnected-(esp32_R1-Pin_16-Pad16)")
+			(class "Default")
+			(node
+				(ref "esp32_R1")
+				(pin "16")
+				(pinfunction "Pin_16_16")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "44")
 			(name "unconnected-(esp32_R1-Pin_17-Pad17)")
 			(class "Default")
 			(node
@@ -3517,7 +4278,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "45")
 			(name "unconnected-(esp32_R1-Pin_18-Pad18)")
 			(class "Default")
 			(node
@@ -3528,7 +4289,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "46")
 			(name "unconnected-(esp32_R1-Pin_19-Pad19)")
 			(class "Default")
 			(node
@@ -3539,7 +4300,18 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "47")
+			(name "unconnected-(esp32_l1-Pin_1-Pad1)")
+			(class "Default")
+			(node
+				(ref "esp32_l1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "48")
 			(name "unconnected-(esp32_l1-Pin_2-Pad2)")
 			(class "Default")
 			(node
@@ -3550,7 +4322,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "49")
 			(name "unconnected-(esp32_l1-Pin_3-Pad3)")
 			(class "Default")
 			(node
@@ -3561,7 +4333,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "50")
 			(name "unconnected-(esp32_l1-Pin_4-Pad4)")
 			(class "Default")
 			(node
@@ -3572,7 +4344,18 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "51")
+			(name "unconnected-(esp32_l1-Pin_7-Pad7)")
+			(class "Default")
+			(node
+				(ref "esp32_l1")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "52")
 			(name "unconnected-(esp32_l1-Pin_8-Pad8)")
 			(class "Default")
 			(node
@@ -3583,79 +4366,13 @@
 			)
 		)
 		(net
-			(code "47")
-			(name "unconnected-(esp32_l1-Pin_9-Pad9)")
-			(class "Default")
-			(node
-				(ref "esp32_l1")
-				(pin "9")
-				(pinfunction "Pin_9_9")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "48")
-			(name "unconnected-(esp32_l1-Pin_10-Pad10)")
-			(class "Default")
-			(node
-				(ref "esp32_l1")
-				(pin "10")
-				(pinfunction "Pin_10_10")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "49")
-			(name "unconnected-(esp32_l1-Pin_11-Pad11)")
-			(class "Default")
-			(node
-				(ref "esp32_l1")
-				(pin "11")
-				(pinfunction "Pin_11_11")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "50")
-			(name "unconnected-(esp32_l1-Pin_12-Pad12)")
-			(class "Default")
-			(node
-				(ref "esp32_l1")
-				(pin "12")
-				(pinfunction "Pin_12_12")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "51")
-			(name "unconnected-(esp32_l1-Pin_13-Pad13)")
-			(class "Default")
-			(node
-				(ref "esp32_l1")
-				(pin "13")
-				(pinfunction "Pin_13_13")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "52")
+			(code "53")
 			(name "unconnected-(esp32_l1-Pin_14-Pad14)")
 			(class "Default")
 			(node
 				(ref "esp32_l1")
 				(pin "14")
 				(pinfunction "Pin_14_14")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "53")
-			(name "unconnected-(esp32_l1-Pin_15-Pad15)")
-			(class "Default")
-			(node
-				(ref "esp32_l1")
-				(pin "15")
-				(pinfunction "Pin_15_15")
 				(pintype "passive+no_connect")
 			)
 		)

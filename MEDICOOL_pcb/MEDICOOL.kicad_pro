@@ -39,9 +39,9 @@
         "other_text_thickness": 0.15,
         "other_text_upright": false,
         "pads": {
-          "drill": 1.1,
-          "height": 2.0,
-          "width": 2.0
+          "drill": 1.2,
+          "height": 2.4,
+          "width": 2.4
         },
         "silk_line_width": 0.1,
         "silk_text_italic": false,
@@ -508,7 +508,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "MEDICOOL.net",
-      "plot": "../gerb/",
+      "plot": "D:/workspace/medicool/MEDICOOL_pcb/gerb/",
       "specctra_dsn": "",
       "vrml": ""
     },
@@ -670,7 +670,7 @@
         "uuid": "ea3163f4-7443-4a62-9ca2-9c5f60ddf492"
       }
     ],
-    "used_designators": "",
+    "used_designators": "esp32_l1,R1-14,#FLG1-2,FAN_MOSFET1,D1-5,esp32_R1,#PWR1-19,FAN1_MOSFET1,C1-2,F1,J1-38,L1,PM_MOSFET1,Q1,SW1",
     "variants": []
   },
   "sheets": [
