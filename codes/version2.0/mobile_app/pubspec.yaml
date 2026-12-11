@@ -1,7 +1,7 @@
 name: medicool_app
 description: MediCool Smart Medical Cold Chain Mobile Companion App.
 publish_to: 'none'
-version: 2.0.0+1
+version: 2.0.4+4
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

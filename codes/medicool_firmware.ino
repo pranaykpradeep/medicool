@@ -38,7 +38,7 @@
 #define PIN_ONEWIRE_BUS     4  // 3x DS18B20 data line (4.7k pull-up to 3.3V)
 #define PIN_OLED_SDA       21  // OLED Display I2C SDA
 #define PIN_OLED_SCL       22  // OLED Display I2C SCL
-#define PIN_BTN_UP         18  // Pushbutton 1: Temp Up (Active-LOW to GND)
+#define PIN_BTN_UP         1 +++++++8  // Pushbutton 1: Temp Up (Active-LOW to GND)
 #define PIN_BTN_DOWN       19  // Pushbutton 2: Temp Down (Active-LOW to GND)
 #define PIN_BTN_MODE       23  // Pushbutton 3: Screen / Mode / Lock (Active-LOW to GND)
 

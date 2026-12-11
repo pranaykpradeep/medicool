@@ -139,9 +139,10 @@ uint8_t coldFanDuty  = 0;
 bool coldFanActive   = false;
 
 // Fan Control Modes (from Mobile App)
-bool manualHotFan        = false;
-uint8_t manualHotFanDuty = 200;
-uint8_t coldFanMode      = 0; // 0=Auto Destrat, 1=Always ON, 2=Forced OFF
+bool manualHotFan         = false;
+uint8_t manualHotFanDuty  = 200;
+uint8_t coldFanMode       = 0; // 0=Auto Destrat, 1=Always ON, 2=Forced OFF
+uint8_t manualColdFanDuty = 200;
 
 // Turbo Overdrive (100% Peltier ~55W)
 bool turboOverdrive = false;
@@ -237,6 +238,10 @@ class ControlCallbacks : public BLECharacteristicCallbacks {
       } else if (rxValue.startsWith("coldMode=")) {
         int val = rxValue.substring(9).toInt();
         coldFanMode = constrain(val, 0, 2);
+      } else if (rxValue.startsWith("coldDuty=")) {
+        int duty = rxValue.substring(9).toInt();
+        manualColdFanDuty = constrain(duty, 0, 255);
+        coldFanMode = 1; // Switch to Always ON when user adjusts Cold Fan speed
       } else if (rxValue == "toggleLock=1") {
         isKeyLocked = !isKeyLocked;
       }
@@ -487,21 +492,28 @@ void updateThermalGovernor() {
   }
   PWM_WRITE(PIN_PELTIER_PWM, CH_PELTIER, peltierDuty);
 
-  // Hot Exhaust Fan (Full speed all the time for bench testing)
+  // Hot Exhaust Fan (Proportional or Manual App Override)
   if (manualHotFan) {
     hotFanDuty = manualHotFanDuty;
   } else {
-    hotFanDuty = 255;
+    if (tempHeatsink < 32.0f) hotFanDuty = 140; // Non-stalling quiet floor
+    else if (tempHeatsink > 55.0f) hotFanDuty = 255;
+    else hotFanDuty = map((long)(tempHeatsink * 10), 320, 550, 140, 255);
   }
   PWM_WRITE(PIN_HOT_FAN_PWM, CH_HOT_FAN, hotFanDuty);
 
-  // Cold Destratification Fan (Full speed all the time for bench testing)
-  if (coldFanMode == 2) {
+  // Cold Destratification / Circulation Fan
+  if (coldFanMode == 1) {
+    coldFanActive = (manualColdFanDuty > 0);
+    coldFanDuty = manualColdFanDuty;
+  } else if (coldFanMode == 2) {
     coldFanActive = false;
     coldFanDuty = 0;
   } else {
-    coldFanActive = true;
-    coldFanDuty = 255;
+    float gradient = abs(tempTop - tempBottom);
+    if (gradient >= DESTRAT_DIFF_TRIGGER) coldFanActive = true;
+    else if (gradient <= DESTRAT_DIFF_CLEAR) coldFanActive = false;
+    coldFanDuty = coldFanActive ? 180 : 0;
   }
   PWM_WRITE(PIN_COLD_FAN_PWM, CH_COLD_FAN, coldFanDuty);
 }
@@ -512,17 +524,17 @@ void updateThermalGovernor() {
 void sendBleTelemetry() {
   if (!deviceConnected) return;
 
-  char buf[320];
+  char buf[512];
   snprintf(buf, sizeof(buf),
     "{\"chamberTemp\":%.1f,\"topTemp\":%.1f,\"bottomTemp\":%.1f,\"sinkTemp\":%.1f,"
     "\"setpoint\":%.1f,\"preset\":\"%s\",\"presetIndex\":%d,\"vbat\":%.2f,\"batPercent\":%d,"
     "\"charging\":%s,\"peltierDuty\":%d,\"hotFanDuty\":%d,\"coldFanDuty\":%d,"
-    "\"coldFanActive\":%s,\"manualHotFan\":%s,\"manualHotDuty\":%d,\"coldFanMode\":%d,"
+    "\"coldFanActive\":%s,\"manualHotFan\":%s,\"manualHotDuty\":%d,\"coldFanMode\":%d,\"manualColdDuty\":%d,"
     "\"turboActive\":%s,\"locked\":%s,\"uptime\":%lu}",
     tempChamberAvg, tempTop, tempBottom, tempHeatsink,
     setpointTemp, PRESETS[currentPreset].name, currentPreset, vbatVoltage, batteryPercent,
     isChargingActive ? "true" : "false", peltierDuty, hotFanDuty, coldFanDuty,
-    coldFanActive ? "true" : "false", manualHotFan ? "true" : "false", manualHotFanDuty, coldFanMode,
+    coldFanActive ? "true" : "false", manualHotFan ? "true" : "false", manualHotFanDuty, coldFanMode, manualColdFanDuty,
     turboOverdrive ? "true" : "false", isKeyLocked ? "true" : "false", uptimeSeconds
   );
 

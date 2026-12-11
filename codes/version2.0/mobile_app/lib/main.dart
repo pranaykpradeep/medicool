@@ -55,9 +55,7 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
   List<ScanResult> _scanResults = [];
   bool _isScanning = false;
   bool _isConnecting = false;
-  bool _isDemoMode = false;
   bool _filterOnlyMediCool = true;
-  Timer? _demoTimer;
 
   List<ScanResult> get _filteredScanResults {
     List<ScanResult> list = _scanResults.where((r) {
@@ -99,6 +97,7 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
   bool manualHotFan = false;
   int manualHotDuty = 200;
   int coldFanMode = 0;
+  int manualColdDuty = 200;
   bool turboActive = false;
   bool isLocked = false;
   int deviceRssi = -58;
@@ -118,12 +117,6 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
   @override
   void initState() {
     super.initState();
-    // Initialize initial 25-point historical curve
-    for (int i = 0; i < 25; i++) {
-      _tempHistory.add(FlSpot(i.toDouble(), 4.0 + (sin(i * 0.4) * 0.25)));
-    }
-    _timeStep = 25;
-
     _initBluetooth();
   }
 
@@ -132,7 +125,6 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
     _scanSub?.cancel();
     _connSub?.cancel();
     _telemetrySub?.cancel();
-    _demoTimer?.cancel();
     super.dispose();
   }
 
@@ -175,16 +167,31 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
       await FlutterBluePlus.stopScan();
       await device.connect(license: License.nonprofit, autoConnect: false);
 
+      // Request large MTU (512 bytes) so full ~280-byte JSON telemetry is never truncated to 20 bytes
+      try {
+        await device.requestMtu(512);
+      } catch (e) {
+        debugPrint("MTU request warning: $e");
+      }
+
       _connectedDevice = device;
       deviceName = device.platformName.isNotEmpty ? device.platformName : "MediCool Cooler";
       deviceId = device.remoteId.str;
+      _tempHistory.clear();
+      _timeStep = 0;
 
+      _connSub?.cancel();
       _connSub = device.connectionState.listen((state) {
         if (state == BluetoothConnectionState.disconnected) {
-          setState(() {
-            _connectedDevice = null;
-            _isConnecting = false;
-          });
+          _telemetrySub?.cancel();
+          if (mounted) {
+            setState(() {
+              _connectedDevice = null;
+              _telemetryChar = null;
+              _controlChar = null;
+              _isConnecting = false;
+            });
+          }
         }
       });
 
@@ -195,7 +202,12 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
           if (c.characteristicUuid.toString().toLowerCase().contains("beb5483e")) {
             _telemetryChar = c;
             await c.setNotifyValue(true);
+            await _telemetrySub?.cancel();
             _telemetrySub = c.lastValueStream.listen(_onTelemetryReceived);
+            try {
+              final initialBytes = await c.read();
+              _onTelemetryReceived(initialBytes);
+            } catch (_) {}
           } else if (c.characteristicUuid.toString().toLowerCase().contains("ff01")) {
             _controlChar = c;
           }
@@ -204,7 +216,6 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
 
       setState(() {
         _isConnecting = false;
-        _isDemoMode = false;
       });
     } catch (e) {
       debugPrint("Connect error: $e");
@@ -218,13 +229,14 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
   }
 
   void _disconnect() async {
-    _demoTimer?.cancel();
+    await _telemetrySub?.cancel();
     if (_connectedDevice != null) {
       await _connectedDevice?.disconnect();
     }
     setState(() {
       _connectedDevice = null;
-      _isDemoMode = false;
+      _telemetryChar = null;
+      _controlChar = null;
     });
   }
 
@@ -233,6 +245,7 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
     try {
       final str = utf8.decode(bytes);
       final d = jsonDecode(str);
+      if (!mounted) return;
       setState(() {
         chamberTemp = (d['chamberTemp'] as num).toDouble();
         topTemp = (d['topTemp'] as num).toDouble();
@@ -242,7 +255,7 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
         presetName = d['preset'] ?? "CUSTOM";
         presetIndex = d['presetIndex'] ?? 0;
         vbatVoltage = (d['vbat'] as num).toDouble();
-        batteryPercent = d['batPercent'] ?? 85;
+        batteryPercent = d['batPercent'] ?? 0;
         isCharging = d['charging'] ?? false;
         peltierDuty = d['peltierDuty'] ?? 0;
         hotFanDuty = d['hotFanDuty'] ?? 0;
@@ -251,6 +264,7 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
         manualHotFan = d['manualHotFan'] ?? false;
         manualHotDuty = d['manualHotDuty'] ?? 200;
         coldFanMode = d['coldFanMode'] ?? 0;
+        manualColdDuty = d['manualColdDuty'] ?? 200;
         turboActive = d['turboActive'] ?? false;
         isLocked = d['locked'] ?? false;
         uptimeSeconds = d['uptime'] ?? (uptimeSeconds + 1);
@@ -264,89 +278,17 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
     }
   }
 
-  void _sendBleCommand(String cmd) async {
-    if (_isDemoMode) {
-      // In demo mode, locally update state
-      _handleDemoCommand(cmd);
-      return;
-    }
-
+  Future<void> _sendBleCommand(String cmd) async {
     if (_controlChar != null) {
       try {
-        await _controlChar?.write(utf8.encode(cmd));
+        await _controlChar?.write(utf8.encode(cmd), withoutResponse: false);
       } catch (e) {
-        debugPrint("Error writing BLE command: $e");
+        debugPrint("Error writing BLE command '$cmd': $e");
       }
     }
   }
 
-  void _enterDemoMode() {
-    setState(() {
-      _isDemoMode = true;
-      deviceName = "MediCool-Smart (Demo Simulator)";
-      deviceId = "DEMO-ESP32-BLE";
-      uptimeSeconds = 3450;
-    });
-
-    _demoTimer?.cancel();
-    _demoTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (!mounted) return;
-      setState(() {
-        uptimeSeconds++;
-        // Natural temperature breathing simulation
-        double drift = (sin(uptimeSeconds * 0.1) * 0.05);
-        if (turboActive) {
-          chamberTemp = max(2.1, chamberTemp - 0.08);
-          peltierDuty = 255;
-          hotFanDuty = 255;
-        } else {
-          chamberTemp = (targetSetpoint + drift);
-          peltierDuty = (110 + (drift * 200)).clamp(30, 255).toInt();
-        }
-
-        _timeStep += 1;
-        _tempHistory.add(FlSpot(_timeStep, chamberTemp));
-        if (_tempHistory.length > 35) _tempHistory.removeAt(0);
-      });
-    });
-  }
-
-  void _handleDemoCommand(String cmd) {
-    setState(() {
-      if (cmd.startsWith("preset=")) {
-        presetIndex = int.tryParse(cmd.split("=")[1]) ?? 0;
-        if (presetIndex == 0) {
-          targetSetpoint = 4.0;
-          presetName = "INSULIN";
-        } else if (presetIndex == 1) {
-          targetSetpoint = 5.0;
-          presetName = "VACCINES";
-        } else if (presetIndex == 2) {
-          targetSetpoint = 6.0;
-          presetName = "EYE DROPS";
-        } else if (presetIndex == 3) {
-          presetName = "CUSTOM";
-        }
-      } else if (cmd.startsWith("temp=")) {
-        targetSetpoint = double.tryParse(cmd.split("=")[1]) ?? 4.0;
-        presetName = "CUSTOM";
-        presetIndex = 3;
-      } else if (cmd.startsWith("turbo=")) {
-        turboActive = (cmd.split("=")[1] == "1");
-      } else if (cmd.startsWith("hotDuty=")) {
-        manualHotDuty = int.tryParse(cmd.split("=")[1]) ?? 200;
-        hotFanDuty = manualHotDuty;
-      } else if (cmd.startsWith("manualHot=")) {
-        manualHotFan = (cmd.split("=")[1] == "1");
-      } else if (cmd.startsWith("coldMode=")) {
-        coldFanMode = int.tryParse(cmd.split("=")[1]) ?? 0;
-      } else if (cmd == "toggleLock=1") {
-        isLocked = !isLocked;
-      }
-    });
-  }
-
-  bool get isConnected => (_connectedDevice != null) || _isDemoMode;
+  bool get isConnected => _connectedDevice != null;
 
   @override
   Widget build(BuildContext context) {
@@ -464,20 +406,6 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
                     onPressed: _isScanning ? null : _startScan,
                   ),
                 ),
-                const SizedBox(width: 12),
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF1B2640),
-                    foregroundColor: const Color(0xFF06D6A0),
-                    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                      side: BorderSide(color: const Color(0xFF06D6A0).withValues(alpha: 0.3)),
-                    ),
-                  ),
-                  onPressed: _enterDemoMode,
-                  child: const Text("Demo Mode", style: TextStyle(fontWeight: FontWeight.bold)),
-                ),
               ],
             ),
             const SizedBox(height: 28),
@@ -570,16 +498,6 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
                         onPressed: () => setState(() => _filterOnlyMediCool = false),
                       ),
                     ],
-                    const SizedBox(height: 14),
-                    OutlinedButton.icon(
-                      icon: const Icon(Icons.bolt, size: 16, color: Color(0xFF06D6A0)),
-                      label: const Text("Launch Demo Simulator", style: TextStyle(color: Color(0xFF06D6A0))),
-                      style: OutlinedButton.styleFrom(
-                        side: BorderSide(color: const Color(0xFF06D6A0).withValues(alpha: 0.4)),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                      ),
-                      onPressed: _enterDemoMode,
-                    ),
                   ],
                 ),
               )
@@ -701,9 +619,9 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
                   children: [
                     const Icon(Icons.bluetooth_connected, color: Color(0xFF06D6A0), size: 14),
                     const SizedBox(width: 5),
-                    Text(
-                      _isDemoMode ? "DEMO" : "BLE SYNC",
-                      style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF06D6A0)),
+                    const Text(
+                      "BLE SYNC",
+                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF06D6A0)),
                     ),
                   ],
                 ),
@@ -940,13 +858,37 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
                       presetIndex == 3 ? "Manual Target Slider:" : "Target Setpoint:",
                       style: const TextStyle(fontSize: 13, color: Colors.white),
                     ),
-                    Text(
-                      "${targetSetpoint.toStringAsFixed(1)}°C",
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: presetIndex == 3 ? const Color(0xFF00B4D8) : Colors.grey.shade400,
-                      ),
+                    Row(
+                      children: [
+                        if (presetIndex == 3)
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            icon: const Icon(Icons.remove_circle_outline, color: Color(0xFF00B4D8), size: 20),
+                            onPressed: () {
+                              final next = (targetSetpoint - 0.5).clamp(2.0, 8.0);
+                              setState(() => targetSetpoint = next);
+                              _sendBleCommand("temp=${next.toStringAsFixed(1)}");
+                            },
+                          ),
+                        Text(
+                          "${targetSetpoint.toStringAsFixed(1)}°C",
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                            color: presetIndex == 3 ? const Color(0xFF00B4D8) : Colors.grey.shade400,
+                          ),
+                        ),
+                        if (presetIndex == 3)
+                          IconButton(
+                            visualDensity: VisualDensity.compact,
+                            icon: const Icon(Icons.add_circle_outline, color: Color(0xFF00B4D8), size: 20),
+                            onPressed: () {
+                              final next = (targetSetpoint + 0.5).clamp(2.0, 8.0);
+                              setState(() => targetSetpoint = next);
+                              _sendBleCommand("temp=${next.toStringAsFixed(1)}");
+                            },
+                          ),
+                      ],
                     ),
                   ],
                 ),
@@ -965,10 +907,10 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
                     divisions: 60,
                     label: "${targetSetpoint.toStringAsFixed(1)}°C",
                     onChanged: (presetIndex == 3)
-                        ? (v) {
-                            setState(() => targetSetpoint = v);
-                            _sendBleCommand("temp=${v.toStringAsFixed(1)}");
-                          }
+                        ? (v) => setState(() => targetSetpoint = v)
+                        : null,
+                    onChangeEnd: (presetIndex == 3)
+                        ? (v) => _sendBleCommand("temp=${v.toStringAsFixed(1)}")
                         : null,
                   ),
                 ),
@@ -1001,47 +943,62 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
                 const SizedBox(height: 16),
                 SizedBox(
                   height: 150,
-                  child: LineChart(
-                    LineChartData(
-                      minY: 1.0,
-                      maxY: 9.0,
-                      gridData: FlGridData(
-                        show: true,
-                        horizontalInterval: 2,
-                        getDrawingHorizontalLine: (val) => FlLine(
-                          color: (val == 2.0 || val == 8.0)
-                              ? const Color(0xFFEF476F).withValues(alpha: 0.5)
-                              : Colors.white.withValues(alpha: 0.04),
-                          strokeWidth: (val == 2.0 || val == 8.0) ? 1.5 : 1,
-                          dashArray: (val == 2.0 || val == 8.0) ? [4, 4] : null,
-                        ),
-                      ),
-                      titlesData: const FlTitlesData(show: false),
-                      borderData: FlBorderData(show: false),
-                      lineBarsData: [
-                        LineChartBarData(
-                          spots: _tempHistory,
-                          isCurved: true,
-                          curveSmoothness: 0.35,
-                          color: const Color(0xFF00B4D8),
-                          barWidth: 3,
-                          isStrokeCapRound: true,
-                          dotData: const FlDotData(show: false),
-                          belowBarData: BarAreaData(
-                            show: true,
-                            gradient: LinearGradient(
-                              colors: [
-                                const Color(0xFF00B4D8).withValues(alpha: 0.3),
-                                const Color(0xFF00B4D8).withValues(alpha: 0.0),
-                              ],
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                            ),
+                  child: _tempHistory.isEmpty
+                      ? const Center(
+                          child: Text(
+                            "Waiting for live ESP32 temperature data...",
+                            style: TextStyle(color: Colors.grey, fontSize: 12),
                           ),
+                        )
+                      : Builder(
+                          builder: (context) {
+                            final minSpot = _tempHistory.map((e) => e.y).reduce(min);
+                            final maxSpot = _tempHistory.map((e) => e.y).reduce(max);
+                            final chartMinY = min(1.0, (minSpot - 1.5).floorToDouble());
+                            final chartMaxY = max(9.0, (maxSpot + 1.5).ceilToDouble());
+                            return LineChart(
+                              LineChartData(
+                                minY: chartMinY,
+                                maxY: chartMaxY,
+                                gridData: FlGridData(
+                                  show: true,
+                                  horizontalInterval: ((chartMaxY - chartMinY) / 4).clamp(2.0, 10.0),
+                                  getDrawingHorizontalLine: (val) => FlLine(
+                                    color: (val == 2.0 || val == 8.0)
+                                        ? const Color(0xFFEF476F).withValues(alpha: 0.5)
+                                        : Colors.white.withValues(alpha: 0.04),
+                                    strokeWidth: (val == 2.0 || val == 8.0) ? 1.5 : 1,
+                                    dashArray: (val == 2.0 || val == 8.0) ? [4, 4] : null,
+                                  ),
+                                ),
+                                titlesData: const FlTitlesData(show: false),
+                                borderData: FlBorderData(show: false),
+                                lineBarsData: [
+                                  LineChartBarData(
+                                    spots: _tempHistory,
+                                    isCurved: true,
+                                    curveSmoothness: 0.35,
+                                    color: const Color(0xFF00B4D8),
+                                    barWidth: 3,
+                                    isStrokeCapRound: true,
+                                    dotData: const FlDotData(show: false),
+                                    belowBarData: BarAreaData(
+                                      show: true,
+                                      gradient: LinearGradient(
+                                        colors: [
+                                          const Color(0xFF00B4D8).withValues(alpha: 0.3),
+                                          const Color(0xFF00B4D8).withValues(alpha: 0.0),
+                                        ],
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
                         ),
-                      ],
-                    ),
-                  ),
                 ),
               ],
             ),
@@ -1312,18 +1269,30 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
                   },
                 ),
                 if (manualHotFan) ...[
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text("Hot Fan Speed:", style: TextStyle(fontSize: 12, color: Colors.white70)),
+                      Text(
+                        "${((manualHotDuty / 255.0) * 100).round()}% ($manualHotDuty/255)",
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFFEF476F)),
+                      ),
+                    ],
+                  ),
                   Slider(
-                    value: manualHotDuty.toDouble(),
-                    min: 50,
+                    value: manualHotDuty.toDouble().clamp(0, 255),
+                    min: 0,
                     max: 255,
+                    divisions: 51,
+                    label: "${((manualHotDuty / 255.0) * 100).round()}%",
                     activeColor: const Color(0xFFEF476F),
                     onChanged: (v) {
                       setState(() {
                         manualHotDuty = v.toInt();
                         hotFanDuty = manualHotDuty;
                       });
-                      _sendBleCommand("hotDuty=${v.toInt()}");
                     },
+                    onChangeEnd: (v) => _sendBleCommand("hotDuty=${v.toInt()}"),
                   ),
                 ],
               ],
@@ -1354,7 +1323,7 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
                       ],
                     ),
                     Text(
-                      coldFanActive ? "ACTIVE" : "IDLE",
+                      "${((coldFanDuty / 255.0) * 100).round()}% ${coldFanActive ? 'ACTIVE' : 'IDLE'}",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: coldFanActive ? const Color(0xFF06D6A0) : Colors.grey,
@@ -1380,6 +1349,35 @@ class _RootNavigationHubState extends State<RootNavigationHub> {
                     _sendBleCommand("coldMode=${set.first}");
                   },
                 ),
+                if (coldFanMode == 1) ...[
+                  const SizedBox(height: 14),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text("Cold Fan Speed:", style: TextStyle(fontSize: 12, color: Colors.white70)),
+                      Text(
+                        "${((manualColdDuty / 255.0) * 100).round()}% ($manualColdDuty/255)",
+                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF00B4D8)),
+                      ),
+                    ],
+                  ),
+                  Slider(
+                    value: manualColdDuty.toDouble().clamp(0, 255),
+                    min: 0,
+                    max: 255,
+                    divisions: 51,
+                    label: "${((manualColdDuty / 255.0) * 100).round()}%",
+                    activeColor: const Color(0xFF00B4D8),
+                    onChanged: (v) {
+                      setState(() {
+                        manualColdDuty = v.toInt();
+                        coldFanDuty = manualColdDuty;
+                        coldFanActive = manualColdDuty > 0;
+                      });
+                    },
+                    onChangeEnd: (v) => _sendBleCommand("coldDuty=${v.toInt()}"),
+                  ),
+                ],
               ],
             ),
           ),
